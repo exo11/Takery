@@ -1,0 +1,126 @@
+<div class="modal" id="bigProductCardModal" tabindex="-1" aria-labelledby="bigProductCardModal" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable mx-auto modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header position-relative border-0 pb-0 pt-2">
+        {#<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>#}
+        <button type="button" 
+          class="btn shadow-sm big-product-card-close" 
+          data-dismiss="modal" 
+          aria-label="Close">
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+      <div class="modal-body px-2 px-lg-3 pt-0 pt-lg-3 mb-4">
+        <div class="card mb-3 big-product-card border-0" data-id="">
+          <div class="row no-gutters">
+            <div class="bpc-img-container col-lg-6">
+              <div class="bpc-img-wrapper d-flex d-lg-block pb-3 pb-lg-0">
+                {#<img class="big-product-card-img" src="" alt="..." style="object-fit: cover;">#}
+              </div>
+              <div class="bpc-img-circle-wrapper d-flex d-lg-none"></div>
+            </div>
+            <div class="col-lg-6 mt-n4 mt-lg-0 bg-white">
+              <div class="card-body py-0 pl-1 pl-lg-3 pr-1">
+                <h4 class="big-product-card-brand mt-2 text-center text-lg-left mt-lg-0 mb-0"></h4>
+                <p class="big-product-card-title text-center text-lg-left mb-0"></p>
+                <p class="big-product-card-weight text-center text-lg-left mb-0"></p>
+                <p class="big-product-card-price-wrapper text-center text-lg-left mb-2"></p>
+                <div class="product-card-ended-text text-center text-lg-left">Вы взяли последнее</div>
+                <div class="big-product-card-btn-wrapper">
+                  <div class="p-card-btn-wrapper">
+                    <button class="btn btn-block py-2 btn-warning product-btn" 
+                      data-id="" 
+                      data-brand="" 
+                      data-weight="" 
+                      data-title="" 
+                      data-price="" 
+                      data-discount="" 
+                      data-final-price="" 
+                      data-score="" 
+                      data-user-score="" 
+                      data-label="" 
+                      data-structure="" 
+                      data-description="" 
+                      data-image="" 
+                      data-quantity="" 
+                      data-calories="" 
+                      data-proteins="" 
+                      data-fats="" 
+                      data-carbs="" 
+                      data-sign="plus">Добавить</button>
+                    <div class="p-card-count-wrapper">
+                      <button class="btn p-0 p-card-minus-btn minus-btn text-secondary" data-id="" data-sign="minus">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-dash-square" viewBox="0 0 16 16">
+                          <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"></path>
+                          <path d="M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8z"></path>
+                        </svg>
+                      </button>
+                      <div class="p-card-count count-group" data-id="25">1</div>
+                      <button class="btn p-0 p-card-plus-btn plus-btn text-secondary" data-id="" data-sign="plus">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-plus-square" viewBox="0 0 16 16">
+                          <path d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12zM2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2z"></path>
+                          <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"></path>
+                        </svg>
+                      </button>
+                    </div>  
+                  </div>
+                </div>
+                <div class="big-product-card-stars-wrapper pt-2 d-flex" data-id="" data-rating="{{ rating }}">
+                {% for i in 1..5 %}
+                  <div class="big-product-card-star-wrapper {% if rating > i %}big-product-card-painted-star{% endif %}" data-user-score="{{ i }}">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star"></i>
+                  </div>
+                {% endfor %}
+                </div>
+                <div class="big-product-card-error-text text-center text-lg-left">
+                  Вы не авторизованы <i class="bi bi-exclamation-circle"></i>
+                </div>
+                {#<div class="product-card-favorites-wrapper mb-1" data-id="">
+                  <span class="big-product-card-favorites-add-text">Добавить в избранное</span>
+                  <span class="big-product-card-favorites-remove-text">Убрать из избранного</span>
+                  <div class="product-card-favorites ml-1">
+                    <i class="bi bi-heart-fill product-card-favorites-heart-fill"></i>
+                    <i class="bi bi-heart product-card-favorites-heart"></i>
+                  </div>
+                </div>#}
+                <div class="big-product-card-nutrients-wrapper pt-5 pt-lg-1 pb-2">
+                  <div class="d-flex">
+                    <div class="big-product-card-proteins-circle mr-2 mt-1"></div>
+                    <span class="big-product-card-proteins-text"></span>
+                    <i class="bi bi-info-circle ml-2 big-product-card-info-circle"></i>
+                  </div>
+                  <div class="big-product-card-nutrients-info-text" data-nutrient="proteins"></div>
+                  <div class="d-flex">
+                    <div class="big-product-card-fats-circle mr-2 mt-1"></div>
+                    <span class="big-product-card-fats-text"></span>
+                    <i class="bi bi-info-circle ml-2 big-product-card-info-circle"></i>
+                  </div>
+                  <div class="big-product-card-nutrients-info-text" data-nutrient="fats"></div>
+                  <div class="d-flex">
+                    <div class="big-product-card-carbs-circle mr-2 mt-1"></div>
+                    <span class="big-product-card-carbs-text"></span>
+                    <i class="bi bi-info-circle ml-2 big-product-card-info-circle"></i>
+                  </div>
+                  <div class="big-product-card-nutrients-info-text" data-nutrient="carbs"></div>
+                  <div class="d-flex">
+                    <div class="big-product-card-calories-circle mr-2 mt-1"></div>
+                    <span class="big-product-card-calories-text"></span>
+                    <i class="bi bi-info-circle ml-2 big-product-card-info-circle"></i>
+                  </div>
+                  <div class="big-product-card-nutrients-info-text" data-nutrient="calories"></div>
+                </div>
+                <h6 class="big-product-card-structure-title mb-0">Состав :</h6>
+                <p class="big-product-card-structure-text mb-2"></p>
+                <h6 class="big-product-card-description-title mb-0">Описание :</h6>
+                <p class="big-product-card-description-text mb-0"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

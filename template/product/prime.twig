@@ -1,0 +1,56 @@
+{{ header }}
+{% include "smartfood/template/common/office_choice_modal.twig"  with {'logged': 'offices'}  %}
+<main class="main mb-2">
+  <div class="categories px-xl-5 px-2">
+    {% for position in positions %}
+      {% if products[position.position_id].product_id %}
+        <div id="{{ position.url }}" class="prime-category-wrapper pt-1 {{ position.position_id }}">
+          <div  data-id="{{ products[position.position_id].product_id }}" 
+            class="category prime-category bg-white shadow-sm my-3 pb-5 px-md-5 px-3 {% if products[position.position_id].added > 0 %}added-prime-category{% endif %}">
+            <div class="prime-category-header">
+              <h4 class="prime-category-title w-50 my-0">{{ position.name }}</h4>
+              <div class="prime-category-price-wrapper w-50">
+              {% if products[position.position_id].raw_price %}
+                <div class="prime-category-price" style="color: #ff0000;">
+                  <span>{{ products[position.position_id].raw_price }}</span>
+                  <span class="ruble">&#8399;</span>
+                </div>
+              {%  endif %}
+                <div class="prime-category-price-crossout ml-1">
+                  <span>{{ products[position.position_id].sum }}</span>
+                  <span class="ruble-crossout">&#8399;</span>
+                  <span class="price-crossout-line"></span>
+                </div>
+              </div>
+            </div>
+            <div class="row product-cards mx-0 py-2">
+            {% for product in products[position.position_id].products %}
+              {% include "smartfood/template/product/product_card.twig"  with product %}
+            {% endfor %}
+            </div>
+            <div class="prime-category-btn-wrapper mt-5 d-flex justify-content-center">
+              <button class="prime-category-btn btn d-flex justify-content-center py-3"
+                data-id="{{ products[position.position_id].product_id }}"
+                data-title="{{ products[position.position_id].name }}"
+                data-price="{{ products[position.position_id].sum }}"
+                {% if products[position.position_id].discount %}
+                  data-discount="{{ products[position.position_id].discount }}"
+                {% endif %}
+                data-final-price="{{ products[position.position_id].raw_price }}"
+                {% for attribute in products[position.position_id].attributes %}
+                  data-{{ attribute.label }}="{{ attribute.text }}" 
+                {% endfor %}
+                data-sign="plus">Добавить</button>
+            </div>
+            <div class="prime-category-curtain"></div>
+            <button class="btn prime-category-close-btn prime-minus-btn" data-id="{{ products[position.position_id].product_id }}">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {{ office_order }}
+</main>
+{{ footer }}

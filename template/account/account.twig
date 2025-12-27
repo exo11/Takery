@@ -1,0 +1,151 @@
+{{ header }}
+{% include "smartfood/template/account/target_modal.twig" with custom_fields %}
+<main class="main">
+  <div class="profile-wrapper d-flex {#d-none#} justify-content-center">
+    <form class="profile-form bg-white mx-3 mx-sm-5 px-4 px-md-5 shadow-sm radius-1">
+      <h5 class="my-4 ml-2">
+        {{ include ('smartfood/template/common/svg/profile_icon.twig') }}ПРОФИЛЬ
+      </h5>
+      {#-- NAME --#}
+      <div class="form-group">
+        <label class="wrapper-label radius-1" for="pfName">
+          <i class="bi bi-person py-2 px-3 mb-n1 border-right dark-green"></i>  
+          <input type="text" 
+            id="pfName" 
+            class="pf-form-el f-control w-100 border-0" 
+            placeholder="ИМЯ" 
+            value="{{ firstname }}">
+        </label>
+      </div>
+      {#-- LASTNAME --#}
+      <div class="form-group">
+        <label class="wrapper-label radius-1" for="pfSurname">
+          <i class="bi bi-person-fill py-2 px-3 mb-n1 border-right dark-green"></i>  
+          <input type="text" 
+            id="pfSurname" 
+            class="pf-form-el f-control w-100 border-0" 
+            placeholder="ФАМИЛИЯ" 
+            value="{{ lastname }}">
+        </label>
+      </div>
+      {#-- PHONE --#}
+      <div class="form-group">
+        <label class="wrapper-label disabled-wrapper radius-1" for="pfPhone">
+          <i class="bi bi-telephone-fill py-2 px-3 border-right dark-green"></i>  
+          <input type="text" 
+            id="pfPhone" 
+            class="pf-form-el f-control w-100 border-0 bg-light" 
+            placeholder="ТЕЛЕФОН" 
+            value="+{{ telephone }}" 
+            readonly>
+        </label>
+      </div>
+      {#-- EMAIL --#}
+      <div class="form-group">
+        <label class="wrapper-label radius-1" for="pfEmail">
+          <i class="bi bi-envelope-fill py-2 px-3 border-right dark-green"></i>  
+          <input type="text" 
+            id="pfEmail" 
+            class="pf-form-el f-control w-100 border-0" 
+            placeholder="ЭЛЕКТРОННАЯ ПОЧТА" 
+            value="{{ email }}">
+        </label>
+      </div>
+      
+      {#-- temporary solution --#}
+      {% set _user_location_id = "" %}
+      {% if offices %}
+        {% for office in offices %}
+          {% if office.office_id == office_id %}
+            {% set _user_location_id = office.location_id %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      
+      {#-- LOCATION --#}
+      <div class="form-group">
+        <label class="wrapper-label radius-1" for="pfLocation">
+          <i class="bi bi-geo-alt py-2 px-3 form-el-icon dark-green"></i>
+          <select id="pfLocation" 
+            autocomplete="off"
+            class="pf-form-el custom-select mr-sm-2 border-0 f-control h-100" 
+            data-location="{{ _user_location_id }}">
+            {% if locations %}
+              <option value="0" hidden>МАГАЗИНЫ</option>
+              {% for location in locations %}
+                <option value="{{ location.location_id }}" 
+                  {% if location.location_id == _user_location_id %}
+                    selected="selected"
+                  {% endif %}>
+                  {{ location.name }}
+                </option>
+              {% endfor %}
+            {% endif %}
+          </select>
+        </label>
+      </div>
+      {#-- OFFICE --#}
+      <div class="form-group pfOffice-cont">
+        <label class="wrapper-label radius-1" for="pfOffice">
+          <i class="bi bi-building py-2 px-3 form-el-icon dark-green"></i>
+          <select id="pfOffice" 
+            autocomplete="off"
+            class="pf-form-el custom-select mr-sm-2 border-0 f-control h-100" 
+            data-office="{{ office_id }}">
+            {#{% if offices %}
+              {% for office in offices %}
+                <option value="{{ office.office_id }}" 
+                  {% if office.office_id == office_id %}
+                    selected="selected"
+                  {% endif %}>
+                  {{ office.name }}
+                </option>
+              {% endfor %}
+            {% endif %}#}
+          </select>
+        </label>
+      </div>
+      {#-- ICEBOX --#}
+      <div class="form-group pfIcebox-cont">
+        <label class="wrapper-label radius-1" for="pfIcebox">
+          <i class="bi bi-snow py-2 px-3 form-el-icon dark-green"></i>
+          <select id="pfIcebox" 
+            autocomplete="off"
+            class="pf-form-el custom-select mr-sm-2 border-0 f-control h-100">
+            <option class="font-weight-bold" value="" disabled>БИЛАЙН</option>
+          </select>
+        </label>
+      </div>
+      {#-- TARGET --#}
+      {#<div class="form-group mt-3 d-flex">
+        <a class="text-dark target-btn d-flex align-items-center border radius-1 shadow-sm" 
+          data-toggle="modal" 
+          data-target="#targetModal">
+          {{ include ('smartfood/template/common/svg/target_icon.twig') }}
+          <div class="target-btn-text">ИЗМЕНИТЬ ЦЕЛИ</div>
+        </a>
+      </div>#}
+      
+      <div class="form-group d-flex justify-content-center">
+        <button type="button" 
+          id="pfBtn" 
+          class="btn bg-dark-green btn-lg btn-block my-4 text-white py-3 radius-1 shadow-sm">
+          Cохранить
+        </button>
+      </div>
+    </form>
+  </div>
+  {% include "smartfood/template/account/calorie_calc.twig" %}
+</main>
+{{ footer }}
+
+{#<div class="form-group">
+  <label class="wrapper-label radius-1" for="pfDelivery">
+    <i class="bi bi-house-fill py-2 px-3 border-right dark-green"></i>  
+    <input type="text" 
+      id="pfDelivery" 
+      class="pf-inputs f-control w-100 border-0" 
+      placeholder="АДРЕС ДОСТАВКИ" 
+      value="">
+  </label>
+</div>#}

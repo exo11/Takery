@@ -1,0 +1,60 @@
+{% if is_home > 0 %}
+
+<script id="workAround" data-office="{{ delivery_office }}">
+
+function workAround(data) {
+  if (data.office) {
+  	//sessionStorage.setItem('first', 1);
+    window.location.href = 'index.php?route=product/office';
+  }
+}
+
+workAround(document.querySelector('#workAround').dataset);
+
+/*function workAround(obj) {
+  if (obj) {
+  	const {office_id, office, location_id} = JSON.parse(obj);
+    fetch("index.php?route=product/office/saveoffice", {
+      method: 'post',
+      headers: {"Content-type": "application/x-www-form-urlencoded"},
+      body: `office_id=${office_id}&office=${office}&location_id=${location_id}`
+    }).then(() => window.location.href = 'index.php?route=product/office')
+	    .catch(err => console.log(err));
+  }
+}
+
+workAround(localStorage.getItem('office'));*/
+
+</script>
+
+{% elseif office > 0 %}
+
+<script>
+  
+  if (sessionStorage.getItem('first')) {
+    sessionStorage.removeItem('first');
+    document.location.reload();
+  }
+
+  //https://smart-food.store/index.php?route=product/office&id=44
+  
+  function workAroundGET(search) {
+    const params = new URLSearchParams(search);
+    if (params.has("id")) {
+      const offices = [{id: '44', name: 'БЦ Мирлэнд', location: '3'}];
+      const {id, name, location} = offices.find(obj => obj.id === params.get("id"));
+      
+      fetch("index.php?route=product/office/saveoffice", {
+        method: 'post',
+        headers: {"Content-type": "application/x-www-form-urlencoded"},
+        body: `office_id=${id}&office=${name}&location_id=${location}`
+      }).then(() => window.location.href = 'index.php?route=product/office')
+        .catch(err => console.log(err));
+    }
+  }
+  
+  workAroundGET(document.location.search);
+  
+</script>	
+
+{% endif %}

@@ -1,0 +1,35 @@
+<div class="order-pay-wrapper mb-5">
+  
+  <div class="order-bonus-wrapper">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="bonusCheck">
+      <label class="form-check-label bonus-check-label" for="bonusCheck">
+        <span class="order-bonus-text">СПИСАТЬ БОНУСЫ</span>
+        <div class="order-bonus-circle">
+          <span class="order-bonus-icon">{{ include('smartfood/template/common/svg/v2/white_t_icon.twig') }}</span>
+        </div>
+        <span class="order-bonus-number">200</span>
+      </label>
+    </div>
+  </div>
+  
+  {#<h5 class="order-pay-title w-100">Оплата</h5>#}
+  <div class="order-pay py-1 rounded">
+    <div class="order-pay-choice">
+      {% if payment_methods %}
+        {% for payment_method in payment_methods %}
+          {#<button type="button" class="btn btn-light border shadow-sm order-pay-method order-pay-method-checked" data-value="{{ payment_method.code }}">
+            <i class="bi bi-check-circle"></i>
+            <span>{{ payment_method.title }}</span>
+          </button>#}
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div class="order-error-wrapper">
+      <i class="bi bi-exclamation-circle"></i>
+      <span class="order-error-text"></span>
+    </div>
+    <button type="button" class="btn bg-dark-green text-white btn-block shadow-sm order-pay-btn mt-4 py-3">Заказать</button>
+  </div>
+</div>
+

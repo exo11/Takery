@@ -1,0 +1,53 @@
+<div class="order-delivery-wrapper">
+  <div class="order-delivery">
+    <label class="wrapper-label mb-3" for="orderIcebox">
+      <i class="bi bi-snow py-2 px-3 form-el-icon dark-green"></i>
+      <select id="orderIcebox" 
+        class="custom-select order-icebox-select mr-sm-2 border-0 f-control h-100" 
+        autocomplete="off" 
+        data-office_id="{{ delivery_office_id }}">
+        <option class="order-icebox-option d-none" value="0" hidden>ХОЛОДИЛЬНИК</option>
+        {% if friedges %}
+          {% if friedges[0].name[:1] == '$' %}
+            <option class="order-icebox-option font-weight-bold dark-green" value="title" disabled>БИЛАЙН</option>
+            {% for friedge in friedges %}
+              {% if friedge.name[1:1] == 'B' %}
+                <option class="order-icebox-option"
+                  value="{{ friedge.friedge_id }}" 
+                  data-image="{{ friedge.image }}" 
+                  data-name="{{ friedge.name[2:] }}">
+                  {{ friedge.name[2:] }}
+                </option>
+              {% endif %}  
+            {% endfor %}
+            <option class="order-icebox-option font-weight-bold dark-green" value="title" disabled>ИНГРАД</option>
+            {% for friedge in friedges %}
+              {% if friedge.name[1:1] == 'I' %}
+                <option class="order-icebox-option"
+                  value="{{ friedge.friedge_id }}" 
+                  data-image="{{ friedge.image }}" 
+                  data-name="{{ friedge.name[2:] }}">
+                  {{ friedge.name[2:] }}
+                </option>
+              {% endif %}  
+            {% endfor %}
+          {% else %}
+            {% for friedge in friedges %}
+              <option class="order-icebox-option"
+                value="{{ friedge.friedge_id }}" 
+                data-image="{{ friedge.image }}" 
+                data-name="{{ friedge.name }}">
+                {{ friedge.name }}
+              </option>
+            {% endfor %}
+          {% endif %}
+        {% endif %}
+      </select>
+      <button type="button" 
+        id="icebox" 
+        class="order-where-btn btn text-nowrap px-3 px-sm-4 bg-light border-left h-100">
+        <i class="bi bi-question-circle dark-green"></i>
+      </button>
+    </label>
+  </div>
+</div>

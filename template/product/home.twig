@@ -1,0 +1,20 @@
+{{ header }}
+{% include "smartfood/template/common/home_choice_modal.twig"  with {'logged': 'address'}  %}
+<main class="main mb-2">
+  <div class="categories px-xl-5 px-2">
+    {% for category in categories %}
+      <div id="{{ category.url }}" class="category">
+        <div class="category-title-wrapper">
+          <h4 class="category-title">{{ category.name }}</h4>
+        </div>
+        <div class="row row-cols-1700-5 row-cols-1400-4 row-cols-1100-3 row-cols-992-2 row-cols-768-3 row-cols-359-2 row-cols-1 product-cards bg-light mx-0 py-2">
+         {% for product in category.products %}
+            {% include "smartfood/template/product/product_card.twig" with product %}
+         {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  {{ home_order }}
+</main>
+{{ footer }}

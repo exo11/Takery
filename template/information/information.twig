@@ -1,0 +1,21 @@
+{{ header }}
+<main class="main">
+  <div class="terms-wrapper mx-auto pt-4 pb-5 px-4">
+    <h3 class="terms-title">{{ heading_title }}</h3>
+    <div class="terms-links-wrapper d-flex flex-wrap py-3">
+    {% if informations %}
+      {% for information in informations %}
+        <a class="d-block text-nowrap text-decoration-none pb-2 pr-4 {% if information_id == information.information_id %}text-secondary{% endif %}" 
+          href="{{ information.href }}">
+          {{ information.title }}
+        </a>
+      {% endfor %}
+    {% endif %}
+    </div>
+    <div class="terms-content-wrapper">
+      {{ description }}
+    </div>
+    <button class="btn btn-light mt-4 px-4 py-2 border" onclick="window.print();">Распечатать</button>
+  </div>
+</main>
+{{ footer }}

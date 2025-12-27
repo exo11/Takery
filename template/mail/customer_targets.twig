@@ -1,0 +1,5 @@
+<p style="font-size:24px;font-weight:bold;margin-bottom:30px;">Клиент <a href="{{ customer_url }}">{{ firstname }} {{ lastname }} ({{ telephone }})</a> заполнил / изменил цели.</p>
+ {% for custom_field in custom_fields %}
+<p style="font-size:24px;margin-bottom:30px;"><strong>{{ custom_field.name }}: </strong> {% for custom_field_value in custom_field.custom_field_value %}{% if custom_field_value.custom_field_value_id == account_custom_field[custom_field.custom_field_id] %}{{ custom_field_value.name }}{% endif %}{% endfor %}
+</p>
+{% endfor %}

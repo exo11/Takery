@@ -1,0 +1,47 @@
+<div class="cal-calc-dynamic-cont-cards">
+  
+  <div class="cal-calc-cards-title-row">
+    <h5 class="cal-calc-cards-title mb-0">Выберите план похудения:</h5>
+    <div class="cal-calc-cards-day-standard d-flex">
+      <span class="mr-2 cal-calc-cards-day-standard-text">Ваша суточная норма калорий</span>
+      <div class="">{{ include('smartfood/template/common/svg/v2/green_exclamation_circle_icon.twig') }}</div>
+    </div>
+  </div>
+
+  <div class="cal-calc-cards-row">
+    <div class="cal-calc-card" data-plan="comfort">
+      <div class="cal-calc-card-content-wrapper">
+        <h5 class="cal-calc-card-title">Комфортный план</h5>
+        <div class="cal-calc-card-day-standard"><span class="cal-calc-card-calories-txt">1500</span> ккал/день</div>
+        <div class="cal-calc-card-month">При соблюдении этого плана через месяц Вы похудеете на <span class="cal-calc-card-month-txt">1</span> кг</div>
+        <div class="cal-calc-card-three-month">Через три месяца <span class="cal-calc-card-three-month-txt">(к 16 февраля) Ваш вес составит 82 кг (-3 кг)</span></div>
+      </div>
+      <button class="cal-calc-card-btn btn" data-plan="comfort">выбрать</button>
+    </div>
+    <div class="cal-calc-card mx-3" data-plan="fast">
+      <div class="cal-calc-card-content-wrapper">  
+        <h5 class="cal-calc-card-title">Быстрый план</h5>
+        <div class="cal-calc-card-day-standard"><span class="cal-calc-card-calories-txt">1300</span> ккал/день</div>
+        <div class="cal-calc-card-month">При соблюдении этого плана через месяц Вы похудеете на <span class="cal-calc-card-month-txt">2</span> кг</div>
+        <div class="cal-calc-card-three-month">Через три месяца <span class="cal-calc-card-three-month-txt">(к 16 февраля) Ваш вес составит 79 кг (-6 кг)</span></div>
+      </div>
+      <button class="cal-calc-card-btn btn" data-plan="fast">выбрать</button>
+    </div>
+    <div class="cal-calc-card mr-3" data-plan="extrim">
+      <div class="cal-calc-card-content-wrapper">
+        <h5 class="cal-calc-card-title">Экстренный план</h5>
+        <div class="cal-calc-card-day-standard"><span class="cal-calc-card-calories-txt">1130</span> ккал/день</div>
+        <div class="cal-calc-card-month">При соблюдении этого плана через месяц Вы похудеете на <span class="cal-calc-card-month-txt">3</span> кг</div>
+        <div class="cal-calc-card-three-month">Через три месяца <span class="cal-calc-card-three-month-txt">(к 16 февраля) Ваш вес составит 76 кг (-9 кг)</span></div>
+      </div>
+      <button class="cal-calc-card-btn btn" data-plan="extrim">выбрать</button>
+    </div>
+    <div class="cal-calc-card cal-calc-card-none" data-plan="none">
+      <div class="cal-calc-card-content-wrapper">
+        <h5 class="cal-calc-card-title">Не хочу худеть</h5>
+      </div>
+      <button class="cal-calc-card-btn btn" data-plan="none">выбрать</button>
+    </div>
+  </div>
+    
+</div>

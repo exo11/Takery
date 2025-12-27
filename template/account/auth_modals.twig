@@ -1,0 +1,79 @@
+<div class="modal fade" id="authStartModal" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="authStartModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fs-17" id="authStartModalLabel">ВОЙДИТЕ ИЛИ ЗАРЕГИСТРИРУЙТЕСЬ</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"><i class="bi bi-x-circle"></i></span>
+        </button>
+      </div>
+      <div class="modal-body py-4">
+        <div class="form-group mx-sm-5">
+          <span>Телефон:</span>
+          <label class="wrapper-label" for="authStart">
+            <i class="bi bi-telephone-fill py-2 px-3 form-el-icon dark-green"></i>
+            <span class="ml-3">+7</span>  
+            <input type="tel" id="authStart" class="auth-input-start f-control w-100 border-0 pl-1 authIS" placeholder="ХХХ ХХХ-ХХ-ХХ">
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer d-flex justify-content-center border-0">
+        <button type="button" class="auth-start-btn btn bg-dark-green btn-block py-3 mx-sm-5 mb-4 text-white authBS" disabled>ПОЛУЧИТЬ КОД</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="authFinishModal" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="authFinishModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-0 mb-2">
+        <h5 class="modal-title fs-17 auth-reg-title" id="authFinishModalLabel">РЕГИСТРАЦИЯ</h5>
+        <h5 class="modal-title fs-17 auth-code-title" id="authFinishModalLabel">ВВЕДИТЕ КОД</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"><i class="bi bi-x-circle"></i></span>
+        </button>
+      </div>
+      <div class="modal-body auth-finish-modal-body mx-sm-5 py-0">
+        <div class="auth-name-surname-wrapper">
+          <div class="form-group mb-0">
+            <label class="wrapper-label" for="authName">
+              <i class="bi bi-person py-2 px-3 mb-n1 form-el-icon dark-green"></i>  
+              <input type="text" id="authName" class="auth-input-name f-control w-100 border-0" placeholder="ИМЯ">
+            </label>
+          </div>
+          <div class="form-group mb-0">
+            <label class="wrapper-label" for="authSurname">
+              <i class="bi bi-person-fill py-2 px-3 mb-n1 form-el-icon dark-green"></i> 
+              <input type="text" id="authSurname" class="auth-input-surname f-control w-100 border-0" placeholder="ФАМИЛИЯ">
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="wrapper-label" for="authEmail">
+              <i class="bi bi-envelope-fill py-2 px-3 form-el-icon dark-green"></i> 
+              <input type="text" id="authEmail" class="auth-input-email f-control w-100 border-0" placeholder="EMAIL">
+            </label>
+          </div>
+        </div>
+        <p class="text-center">Мы отправили код подтверждения на номер 
+          <span class="auth-phone-content"></span>
+          <button class="btn p-0 auth-change-phone-link dark-green"> ИЗМЕНИТЬ</button>
+        </p>
+        <div class="form-group">
+          <label class="wrapper-label radius-1" for="authFinish">
+          <input type="number" class="f-control w-100 border-0 text-center auth-input-finish" id="authFinish" placeholder="КОД ИЗ СМС">
+          </label>
+        </div>
+        <p class="auth-sms-timer-content text-center mb-0">Получить новый код можно<br>через 
+          <span class="auth-sms-timer dark-green"></span>
+        </p>
+        <p class="auth-sms-repeat-link-content text-center mb-0">
+          <button class="btn p-0 auth-sms-repeat-link dark-green">ПРИСЛАТЬ НОВЫЙ КОД</button>
+        </p>
+      </div>
+      <div class="modal-footer d-flex justify-content-center border-0 mx-sm-5">
+        <button type="button" class="auth-finish-btn btn bg-dark-green py-3 w-100 mb-4 text-white">ОТПРАВИТЬ</button>
+      </div>
+    </div>
+  </div>
+</div>

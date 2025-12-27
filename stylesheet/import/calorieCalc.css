@@ -1,0 +1,1108 @@
+.calorie-calc {
+  width: 100%;
+  background: linear-gradient(97.91deg, #97BF4C 0.9%, #79A447 95.87%);
+  font-family: 'Nunito', sans-serif;
+}
+
+.cal-calc-cont {
+  padding: 43px 10px 34px 10px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.cal-calc-titles-row {
+  color: #fff;
+  max-width: 478px;
+}
+
+.cal-calc-titles-row-main-title {
+  font-size: 64px;
+  line-height: 57px;
+  font-weight: 700;
+}
+
+.cal-calc-titles-row-sub-title {
+  font-size: 24px;
+  padding-top: 34px;
+  line-height: 32.74px;
+  font-weight: 700;
+}
+
+.cal-calc-titles-row-how-title {
+  font-size: 24px;
+  padding-top: 47px;
+  font-weight: 700;
+}
+
+.cal-calc-titles-list {
+  padding: 20px 0 0 0;
+}
+
+.cal-calc-titles-list-item {
+  display: flex;
+  padding-bottom: 20px;
+}
+
+.cal-calc-titles-list-item-circle {
+  width: 14px;
+  min-width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #fff;
+  margin-right: 20px;
+  margin-top: 4px;
+}
+
+.cal-calc-titles-list-item-text {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
+}
+
+.cal-calc-row {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 46px 24px 46px 24px;
+  position: relative;
+}
+
+.cal-calc-row-state-numbers {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.cal-calc-row-state-number-wrapper {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #7C7C7C;
+}
+
+.cal-calc-row-state-number {
+  font-size: 14px;
+}
+
+.cal-calc-row-btn,
+.cal-calc-again-btn,
+.cal-calc-begin-btn {
+  height: 36px;
+  width: 176px;
+  border-radius: 10px;
+  color: #fff; 
+  background: #79A447;
+  font-size: 14px;
+  margin-top: 55px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 25px;
+}
+
+.cal-calc-again-btn {
+  background: transparent;
+  color: #79A447;
+  margin: 43px auto 24px auto;
+  margin-top: 43px;
+  margin-bottom: 24px;
+  padding-left: 0;
+  border: 1px solid #79A447;
+  justify-content: center;
+  padding-right: 0;
+}
+
+.cal-calc-begin-btn {
+  margin: 0 auto;
+  padding-left: 0;
+  justify-content: center;
+  padding-right: 0;
+}
+
+.cal-calc-row-btn:hover,
+.cal-calc-begin-btn:hover {
+  color: #fff;
+}
+
+.cal-calc-again-btn:hover {
+  color: #79A447;
+}
+
+.ccf-wrapper-label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  border-radius: 20px;
+  border: 1px solid #CBCBCB;
+  box-shadow: none;
+  position: relative;
+}
+
+.cal-calc-form .invalid-wrapper {
+  border-color: #f9b8c7;
+}
+
+.ccf-form-el {
+  font-size: 18px;
+  line-height: 25px;
+  letter-spacing: 0em;
+  border-radius: 20px;
+  padding-left: 28px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: transparent;
+  z-index: 2;
+  color: #495057;
+  width: 100%;
+  border: 0;
+  height: 100%;
+}
+
+.ccf-form-el:focus {
+  outline: 0;
+  box-shadow: none;
+}
+
+.ccf-el-icon {
+  position: absolute;
+  right: 25px;
+  z-index: 1;
+}
+
+.cal-calc-form .form-group {
+  margin-top: 28px;
+  margin-bottom: 0;
+}
+
+.cal-calc-activity-title {
+font-size: 18px;
+font-weight: 700;
+line-height: 25px;
+margin-bottom: 24px;
+}
+
+.cal-calc-activity-radio .form-check-input {
+  display: none;
+}
+
+.cal-calc-activity-radio .form-check-label:before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #CBCBCB;
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  top: 3px;
+}
+
+.cal-calc-activity-radio .form-check-input:checked + .form-check-label:before {
+  background-image:url("../../img/cal-calc-back.png");
+  background-repeat: no-repeat;
+  background-position: center;
+} 
+
+.cal-calc-activity-radio .form-check-label {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: 0em;
+  color: #7C7C7C;
+  margin-left: 17px;
+}
+
+.cal-calc-activity-description {
+  padding-top: 4px;
+  font-size: 14px;
+  color: #7C7C7C;
+  margin-left: 17px;
+  line-height: 19px;
+}
+
+.cal-calc-activity-radio .form-check {
+  margin-bottom: 12px;
+}
+
+.cal-calc-decor-img-cont {
+  position: absolute;
+  right: -122px;
+  bottom: -56px;
+  display: none;
+}
+
+.cal-calc-decor-img-wrapper {
+  position: relative;
+  height: 287px;
+  width: 393px;
+}
+
+.cal-calc-decor-img-woman {
+  position: absolute;
+  top: 21px;
+}
+
+.cal-calc-decor-img-man {
+  position: absolute;
+  left: 102px;
+}
+
+.cal-calc-decor-img-icons {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.cal-calc-activity-radio {
+  display: none;
+}
+
+.cal-calc-weight-row {
+  display: flex;
+  margin-top: 29px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  max-width: 713px;
+}
+
+.cal-calc-weight-col {
+  margin-bottom: 29px;
+}
+
+.cal-calc-weight-col-first {
+  margin-right: 15%;
+}
+
+.cal-calc-weight-col-last {
+   width: 100%;
+   display: flex;
+   align-items: center;
+   max-width: 330px;
+}
+
+.cal-calc-weight-col-last .cal-calc-weight-title {
+  margin-right: 40px;
+}
+
+.cal-calc-weight-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #000;
+}
+
+.cal-calc-weight-number {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 41px;
+  color: #97BF4C;
+}
+
+.cal-calc-line-row {
+  margin-bottom: 58px;
+  max-width: 590px;
+}
+
+.cal-calc-line-numbers {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.cal-calc-line-number {
+  width: 20%;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+  color: #7C7C7C;
+}
+
+.cal-calc-line {
+  display: flex;
+  width: 100%;
+  position: relative;
+  margin-top: 23px;
+  margin-bottom: 23px;
+}
+
+.cal-calc-line-seg {
+  width: 20%;
+  height: 6px;
+  position: relative;
+}
+
+.cal-calc-line-circle {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  left: 0;
+  top: -12px;
+  background-color: #fff;
+  display: block;
+  z-index: 1;
+  margin-left: -16px;
+  opacity: 0;
+  transition: 1s;
+}
+
+.cal-calc-line-circle-visible .cal-calc-line-circle {
+  opacity: 1;
+}
+
+.cal-calc-line-disadvantage {
+  background: #9DD6C9;
+  border-radius: 5px 0 0 5px;
+}
+
+.cal-calc-line-disadvantage .cal-calc-line-circle {
+  border: 7px solid #9DD6C9;
+}
+
+.cal-calc-line-standard {
+  background: #97BF4C;
+}
+
+.cal-calc-line-standard .cal-calc-line-circle {
+  border: 7px solid #97BF4C;
+}
+
+.cal-calc-line-excess {
+  background: #FBD578;
+}
+
+.cal-calc-line-excess .cal-calc-line-circle {
+  border: 7px solid #FBD578;
+}
+
+.cal-calc-line-obesity-one {
+  background: #FF8A00;
+}
+
+.cal-calc-line-obesity-one .cal-calc-line-circle {
+  border: 7px solid #FF8A00;
+}
+
+.cal-calc-line-obesity-two {
+  background: #FF2222;
+  border-radius: 0 5px 5px 0;
+}
+
+.cal-calc-line-obesity-two .cal-calc-line-circle {
+  border: 7px solid #FF2222;
+}
+
+.cal-calc-line-content {
+  display: flex;
+  width: 100%;
+}
+
+.cal-calc-line-content-text {
+  width: 20%;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 14px;
+  color: #7D7D7D;
+}
+
+.cal-calc-how-btn {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 25px;
+  color: #97BF4C;
+  padding: 0;
+  width: 192px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cal-calc-how-btn:hover {
+  color: #97BF4C;
+}
+
+.cal-calc-how-curtain {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  position: absolute;
+  border-radius: 20px;
+  display: flex;
+  justify-content: flex-end;
+  z-index: 2;
+  visibility: hidden;
+  opacity: 0;
+  transition: .5s;
+  overflow: hidden;
+}
+
+.cal-calc-how-visible .cal-calc-how-curtain {
+  visibility: visible;
+  opacity: 1;
+}
+
+.cal-calc-how-row {
+  height: 100%;
+  max-width: 422px;
+  width: 100%;
+  border-radius: 20px;
+  background-color: #fff;
+  padding: 0 20px;
+  transform: translateX(100%);
+  transition: 1s;
+}
+
+.cal-calc-how-visible .cal-calc-how-row {
+ transform: translateX(0px);
+}
+
+.cal-calc-how-wrapper {
+  width: 100%;
+  max-width: 317px;
+  margin: 0 auto;
+  height: 100px;
+}
+
+.cal-calc-how-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 25px;
+  color: #000;
+  padding-top: 51px;
+}
+
+.cal-calc-how-list-description {
+  font-size: 14px;
+  line-height: 19px;
+  color: #7C7C7C;
+  padding-top: 25px;
+}
+
+.cal-calc-how-list {
+  padding-top: 24px;
+  padding-left: 20px;
+  margin-bottom: 70px;
+}
+
+.cal-calc-how-list li {
+  font-size: 14px;
+  line-height: 19px;
+  color: #7C7C7C;
+}
+
+.cal-calc-how-curtain-btn {
+  width: 176px;
+  height: 36px;
+  background: #79A447;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+}
+
+.cal-calc-how-curtain-btn:hover {
+  color: #fff;
+}
+
+.cal-calc-how-curtain-btn svg {
+  margin-right: 40px;
+}
+
+.cal-calc-cards-title-row {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 39px;
+}
+
+.cal-calc-cards-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  position: relative;
+}
+
+.cal-calc-cards-day-standard {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  color: #97BF4C;
+  position: absolute;
+  top: -65px;
+  right: 0;
+}
+
+.cal-calc-cards-day-standard-text {
+  width: 96px;
+}
+
+.cal-calc-cards-row {
+  display: flex;
+  padding-top: 20px;
+  align-items: flex-start;
+  overflow-x: auto;
+  width: 100%;
+  padding-bottom: 10px;
+  scrollbar-width: thin; /* "auto" или "thin"  */
+  scrollbar-color: #97BF4C rgba(151, 191, 76, .4); /* плашка скролла и дорожка */ 
+}
+
+.cal-calc-cards-row::-webkit-scrollbar {
+  width: 2px;
+  height: 8px; 
+  padding-left: 10px; 
+  margin-left: 10px;             /* ширина scrollbar */
+}
+.cal-calc-cards-row::-webkit-scrollbar-track {
+  background: rgba(151, 191, 76, .4);        /* цвет дорожки */
+}
+.cal-calc-cards-row::-webkit-scrollbar-thumb {
+  background-color: #97BF4C;    /* цвет плашки */
+  /*border-radius: 20px;  закругления плашки */
+  border: 2px solid #97BF4C;  /* padding вокруг плашки */
+}
+
+.cal-calc-card {
+  width: 204px;
+  min-width: 204px;
+  border-radius: 20px;
+  border: 1px solid #c9d5b2;
+  /*box-shadow: 0px 12px 36px rgba(0, 0, 0, 0.1);*/
+  /*border: 1px solid #e3e5e3;*/
+  text-align: center;
+}
+
+.cal-calc-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 25px;
+  margin-top: 21px;
+  margin-bottom: 3px;
+}
+
+.cal-calc-card-day-standard {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 25px;
+  width: 158px;
+  color: #97BF4C;
+  border-bottom: 1px solid #97BF4C;
+  margin: 0 auto;
+  padding-bottom: 11px;
+}
+
+.cal-calc-card-month {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  color: #7C7C7C;
+  width: 158px;
+  margin: 11px auto;
+}
+
+.cal-calc-card-three-month {
+  width: 133px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  color: #7C7C7C;
+  margin: 0 auto 20px auto;
+}
+
+.cal-calc-card-btn {
+  height: 36px;
+  width: 113px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  margin: 0 auto 17px auto;
+  color: #79A447;
+  padding: 0;
+  border: 2px solid #97BF4C;
+}
+
+.cal-calc-card-btn:hover,
+.cal-calc-card-selected .cal-calc-card-btn {
+  color: #fff;
+  transition: .3s;
+  background: #F5C957;
+  border: 2px solid #F5C957;
+}
+
+.cal-calc-card-none .cal-calc-card-title {
+  margin-bottom: 21px;
+}
+
+.cal-calc-card-none .cal-calc-card-btn {
+  margin-bottom: 27px;
+}
+
+.cal-calc-cards-row-invalid .cal-calc-card-btn {
+  border: 2px solid #f9b8c7;
+}
+
+.cal-calc-result-main-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 33px;
+  margin-top: 24px;
+  margin-bottom: 15px;
+}
+
+.cal-calc-result-row-top-wrapper {
+  display: flex;
+  padding-bottom: 20px;
+}
+
+.cal-calc-result-col-current {
+  margin-right: 15%;
+}
+
+.cal-calc-result-col-current .cal-calc-weight-title {
+  margin-bottom: 1px;
+}
+
+.cal-calc-result-col-current .cal-calc-result-today {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #7C7C7C;
+}
+
+.cal-calc-result-col-ideal .cal-calc-weight-number {
+  margin-top: 25px;
+}
+
+.cal-calc-result-col-throw {
+  border-top: 1px solid #97BF4C;
+  border-bottom: 1px solid #97BF4C;
+  padding-top: 24px;
+  padding-bottom: 37px;
+  display: flex;
+}
+
+.cal-calc-result-col-throw .cal-calc-weight-title {
+  margin-bottom: 0;
+  max-width: 215px;
+  margin-right: 20%;
+}
+
+.cal-calc-result-col-standard {
+  padding-top: 24px;
+  padding-bottom: 17px;
+}
+
+.cal-calc-result-col-standard .cal-calc-weight-title {
+ margin-bottom: 20px;
+}
+
+.cal-calc-result-card {
+  padding: 27px 23px;
+  box-shadow: 0px 12px 36px 0px #0000001A;
+  border-radius: 20px;
+}
+
+.cal-calc-result-card-title {
+  margin-bottom: 19px;
+}
+
+.cal-calc-result-card .cal-calc-card-subtitle {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+}
+
+.cal-calc-result-card .cal-calc-card-day-standard {
+  margin: 0;
+}
+
+.cal-calc-result-card .cal-calc-card-month {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #7C7C7C;
+  margin: 12px 0;
+  width: 247px;
+}
+
+.cal-calc-result-card .cal-calc-card-three-month {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  color: #7C7C7C;
+  width: 210px;
+  margin: 0;
+}
+
+.cal-calc-result-btn-wrapper {
+  display: none;
+}
+
+.cal-calc-dynamic-cont-form,
+.cal-calc-dynamic-cont-line,
+.cal-calc-dynamic-cont-cards,
+.cal-calc-dynamic-cont-result {
+  display: none;
+}
+
+.cal-calc-row[data-state="0"] .cal-calc-dynamic-cont-form,
+.cal-calc-row[data-state="1"] .cal-calc-dynamic-cont-line,
+.cal-calc-row[data-state="2"] .cal-calc-dynamic-cont-cards,
+.cal-calc-row[data-state="3"] .cal-calc-dynamic-cont-result {
+  display: block;
+}
+
+.cal-calc-row[data-state="0"] .cal-calc-state-number-form,
+.cal-calc-row[data-state="1"] .cal-calc-state-number-line,
+.cal-calc-row[data-state="2"] .cal-calc-state-number-cards,
+.cal-calc-row[data-state="3"] .cal-calc-state-number-result {
+  background: #97BF4C;
+  color: #fff;
+  transition: .5s;
+}
+
+.cal-calc-row[data-state="3"] .cal-calc-result-btn-wrapper {
+  display: block;
+}
+
+.cal-calc-row[data-state="3"] .cal-calc-row-btn {
+  display: none;
+}
+
+/*--------------- MEDIA-CALORIE-CALC ---------------*/
+
+@media (min-width: 376px) {
+  .cal-calc-cont {
+    padding: 43px 20px 34px 20px;
+  }
+}
+
+@media (min-width: 576px) {
+  .cal-calc-cont {
+    padding-right: 50px;
+    padding-left: 50px;
+  }
+
+  .cal-calc-row {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+
+@media (min-width: 768px) {
+  .cal-calc-cont {
+    padding-right: 150px;
+    padding-left: 150px;
+  }
+
+}
+
+@media (min-width: 992px) {
+  .cal-calc-cont {
+    display: flex;
+    justify-content: center;
+    padding: 108px 50px;
+    margin: 0 auto;
+  }
+
+  .cal-calc-row {
+    padding-left: 30px;
+    padding-right: 30px;
+    min-width: 1px;
+  }
+
+  .cal-calc-titles-row {
+    margin-right: 24px;
+  }
+
+  .cal-calc-form {
+    display: flex;
+  }
+
+  .cal-calc-activity-title {
+    padding-top: 25px;
+  }
+
+  .cal-calc-titles-row {
+    color: #fff;
+    min-width: 478px;
+  }
+
+  .cal-calc-titles-row-main-title {
+    padding-top: 20px;
+  }
+
+  .cal-calc-titles-row-sub-title {
+    padding-top: 61px;
+  }
+
+  .cal-calc-titles-row-how-title {
+    padding-top: 80px;
+  }
+
+  .cal-calc-titles-list {
+    padding-right: 20px;
+  }
+
+  .cal-calc-row-btn {
+    margin-top: 40px;
+  }
+
+}
+
+@media (min-width: 1100px) {
+   .cal-calc-titles-row {
+    margin-right: 64px;
+  }
+
+  .cal-calc-row {
+    width: 50%;
+  }
+ 
+}
+
+
+@media (min-width: 1400px) {
+  .cal-calc-titles-row-main-title {
+    padding-top: 10px;
+  }
+
+  .cal-calc-activity-form-group {
+    display: none;
+  }
+
+  .cal-calc-activity-radio {
+    display: block;
+  }
+
+  .cal-calc-form-group {
+    width: 326px;
+    min-width: 326px;
+    margin-right: 58px;
+  }
+
+  .cal-calc-weight-row {
+    justify-content: space-between;
+    margin-bottom: 10px;
+    min-width: 680px;
+  }
+
+  .cal-calc-weight-title {
+    font-size: 18px;
+    line-height: 25.55px;
+  }
+
+  .cal-calc-weight-number {
+    font-size: 36px;
+  }
+
+  .cal-calc-weight-col-first {
+    max-width: 122px;
+    margin-right: 0;
+  }
+
+  .cal-calc-weight-col-middle {
+    max-width: 143px;
+  }
+
+  .cal-calc-weight-col-last {
+    display: block;
+    max-width: 263px;
+    margin-right: 0;
+  }
+
+  .cal-calc-weight-col-last .cal-calc-weight-title {
+    margin-right: 0;
+  }
+
+  .cal-calc-line-number {
+    font-size: 18px;
+  }
+
+  .cal-calc-line {
+    margin-top: 27px;
+  }
+
+  .cal-calc-line-seg {
+    height: 10px;
+  }
+
+  .cal-calc-line-content-text {
+    font-size: 14px;
+    line-height: 19.1px;
+  }
+
+  .cal-calc-dynamic-cont-three {
+    padding-right: 33px;
+  }
+
+  .cal-calc-cards-title-row {
+    margin-top: 31px;
+  }
+
+  .cal-calc-cards-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24.55px;
+  }
+
+  .cal-calc-cards-day-standard-text {
+    width: auto;
+    margin-top: 5px;
+  }
+
+  .cal-calc-cards-day-standard {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 19px;
+    position: static;
+  }
+
+  .cal-calc-row {
+    width: auto;
+  }
+
+  .cal-calc-result-row {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .cal-calc-result-wrapper {
+    margin-right: 30px;
+    width: 348px;
+    min-width: 348px;
+  }
+
+  .cal-calc-result-row-top-wrapper,
+  .cal-calc-result-col-throw {
+    justify-content: space-between;
+  }
+
+  .cal-calc-result-col-current {
+    margin-right: 0px;
+    width: 173px;
+  }
+
+  .cal-calc-result-col-current .cal-calc-weight-number {
+    margin-top: 5px;
+  }
+
+  .cal-calc-result-col-ideal {
+    width: 141px;
+  }
+
+  .cal-calc-result-col-ideal .cal-calc-weight-title {
+    margin-bottom: 4px;
+  }
+
+  .cal-calc-result-col-ideal .cal-calc-weight-number {
+    margin-top: 0;
+  }
+
+  .cal-calc-result-col-throw {
+    padding: 18px 0;
+  }
+
+  .cal-calc-result-col-throw .cal-calc-weight-title {
+    margin-right: 0;
+    max-width: 255px;
+  }
+
+  .cal-calc-result-col-throw .cal-calc-weight-number {
+    margin-top: 7px;
+  }
+
+  .cal-calc-result-col-standard {
+    padding-top: 21px;
+  }
+
+  .cal-calc-result-col-standard .cal-calc-weight-title {
+    margin-bottom: 12px;
+  }
+
+  .cal-calc-result-card {
+    padding-top: 14px;
+    margin-top: -15px;
+    max-width: 361px;
+  }
+
+  .cal-calc-result-card .cal-calc-card-subtitle {
+    font-size: 18px;
+    line-height: 25px;
+    margin-bottom: 3px;
+  }
+
+  .cal-calc-result-card .cal-calc-result-card-title {
+    margin-bottom: 13px;
+  }
+
+  .cal-calc-result-card .cal-calc-card-month {
+    font-size: 14px;
+    line-height: 19px;
+    width: auto;
+    margin-bottom: 6px;
+    max-width: 312px;
+  }
+
+  .cal-calc-result-card .cal-calc-card-three-month {
+    font-size: 14px;
+    line-height: 19px;
+    width: auto;
+    max-width: 240px;
+    margin: 0;
+  }
+
+  .cal-calc-row[data-state="3"] .cal-calc-result-btn-wrapper {
+    margin-top: 20px;
+    display: flex;
+  }
+
+  .cal-calc-again-btn {
+    margin: 0 34px 0 0;
+  }
+
+  .cal-calc-begin-btn {
+    margin: 0;
+  }
+
+}
+
+@media (min-width: 1637px) {
+  .cal-calc-cont {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .cal-calc-row {
+    width: 995px;
+    height: 562px;
+    padding-left: 66px;
+    padding-top: 28px;
+  }
+
+  .cal-calc-decor-img-cont {
+    display: block;
+  }
+
+  .cal-calc-activity-radio {
+    width: 400px;
+  }
+
+  .cal-calc-result-wrapper {
+    margin-right: 74px;
+  }
+
+}

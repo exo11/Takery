@@ -1,0 +1,36 @@
+<div class="order-wrapper mb-5">
+	<div class="order-container px-4 px-lg-5">
+		<h3 class="order-title mt-5 mb-2 w-100">ОФОРМЛЕНИЕ ЗАКАЗА</h3>
+		{% if home > 0 %}
+		  <div class="order row small-list-show my-1">
+		{% else %}
+			<div class="order row small-list-show my-1" data-office="{{ delivery_office }}">
+		{% endif %}	
+			<div class="order-content-wrapper col col-lg-7 col-xl-8  bg-white rounded border shadow-sm">
+				<div class="order-return">
+				  {{ include ('smartfood/template/common/svg/x_icon.twig') }}
+				</div>
+				{#-- AUTH --#}
+				{{ include ('smartfood/template/checkout/order/order_auth.twig') }}
+				{#-- DELIVERY --#}
+				{% if home > 0 %}
+					{{ include ('smartfood/template/checkout/order/home_delivery.twig') }}
+				{% else %}
+					{{ include ('smartfood/template/checkout/order/office_delivery.twig') }}
+				{% endif %}
+				{#-- AUXILIARY --#}
+				{{ include ('smartfood/template/checkout/order/order_secondary.twig') }}
+				{#-- MOBILE-LIST --#}
+				<div class="order-small-list py-3">
+					<a class="order-small-list-link text-dark">Ваш заказ <i class="bi bi-chevron-double-down"></i></a>
+					{{ include ('smartfood/template/checkout/order/order_list.twig') }}
+				</div>
+				{#-- PAY --#}  
+				{{ include ('smartfood/template/checkout/order/order_pay.twig') }}
+			</div>
+			{#-- DESKTOP-LIST --#}
+		  {{ include ('smartfood/template/checkout/order/order_list.twig') }}
+		</div>
+		<div class="hiden_payment_info d-none"></div>
+	</div>
+</div>

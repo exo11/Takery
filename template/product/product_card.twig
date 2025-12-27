@@ -1,0 +1,151 @@
+<div class="col px-1 my-1">
+  <div class="card product-card h-100 {% if added > 0 %}added-card{% endif %} {#{% if wish > 0 %}favorites-product{% endif %}#}" data-id="{{ product_id }}">
+    <div class="product-card-img-wrapper">    
+      <img src="{{ thumb }}" class="card-img-top" alt="{{ name }}" style="object-fit: cover;">
+      
+      {#-- FAVORITES --#}
+      
+      <div class="product-card-favorites-wrapper" data-id="{{ product_id }}">
+        <div class="product-card-favorites">
+          <div class="product-card-favorites-heart">{{ include('smartfood/template/common/svg/v2/green_heart_icon.twig') }}</div>
+        </div>
+      </div>
+      
+      {#-- DISCOUNT --#}
+      
+      {% if discount %}
+        <div class="product-card-discount-wrapper">
+          <span class="product-card-discount-text"><div>-</div>{{ discount }}%</span>
+        </div>
+      {% endif %}
+      
+      {#-- RATING --#}
+      
+      {#{% if rating and rating > 0 %}
+        <div class="product-card-score-wrapper px-2 shadow-sm">
+          <i class="bi bi-star-fill"></i>
+          <span class="product-card-score-text ml-1">{{ rating }}</span>
+        </div>
+      {% endif %}#}
+      
+      {#-- NEW --#}
+      
+      {% if new and new > 0 %}
+        <div class="product-card-label-wrapper">
+          <span class="product-card-label-text">NEW</span>
+        </div>
+      {% endif %}
+      
+      {#-- LIKE --#}
+      
+      <div class="product-card-like-wrapper">
+        <div class="product-card-like-icon-wrapper">
+          {{ include('smartfood/template/common/svg/v2/yellow_like_icon.twig') }}
+        </div>
+        <span class="product-card-like-number">233</span>
+      </div>
+    
+    </div> 
+    
+    <div class="card-body d-flex flex-column pt-0 pb-2 pb-sm-3">
+      <div class="product-card-content-top-wrapper">
+        
+        <div class="product-card-brand-wrapper">
+          <p class="product-card-brand">{{ brand }}</p>
+          {% if reward > 0 %}
+            <div class="product-card-bonus-wrapper">
+              <div class="product-card-bonus-circle">
+                <span class="product-card-bonus-icon">{{ include('smartfood/template/common/svg/v2/white_t_icon.twig') }}</span>
+              </div>
+              <span class="product-card-bonus-number">{{ reward }}</span>
+            </div>
+          {% endif %}
+        </div>
+        
+        <p class="product-card-title">{{ name }}</p>
+      </div>
+      
+      {% set _cal = 0 %}
+      {% for attribute in attributes %}
+      {% if attribute.label == "calories" %}
+          {% set _cal = attribute.text %}
+        {% endif %}
+      {% endfor %}
+      
+      <div class="product-card-content-bottom-wrapper">
+        
+        <div class="product-card-weight-wrapper">
+          <div class="product-card-weight">{{ weight }} {{ weight_unit }} {% if _cal > 0 %}({{ _cal|round }} ккал){% endif %}</div>
+          {% if reward > 0 %}
+            <div class="product-card-bonus-wrapper">
+              <div class="product-card-bonus-circle">
+                <span class="product-card-bonus-icon">{{ include('smartfood/template/common/svg/v2/white_t_icon.twig') }}</span>
+              </div>
+              <span class="product-card-bonus-number">{{ reward }}</span>
+            </div>
+          {% endif %}
+        </div>
+        
+        {% if prime %}
+        {% else %}
+          <div class="product-card-price-and-btn-row">
+            
+            <div class="product-card-price-wrapper">
+              {% if special %}
+                <div class="product-card-price-crossout ml-1" style="color: #ff2222;">
+                  {{ price }}
+                  <span class="price-crossout-line"></span>
+                </div>
+                <div class="product-card-price">{{ special }}</div>
+              {% else %}
+                <div class="product-card-price">{{ price }}</div>
+              {% endif %}  
+            </div> 
+            
+            <div class="product-card-btn-row">
+              <div class="product-card-absent-text">Товар отсутсвует</div>
+              <div class="product-card-ended-text">Вы взяли последнее</div>
+              <div class="p-card-btn-wrapper">
+                <button class="btn btn-block product-btn" 
+                  data-id="{{ product_id }}" 
+                  data-brand="{{ brand }}" 
+                  data-weight="{{ weight }}"
+                  data-weight-unit="{{ weight_unit }}" 
+                  data-title="{{ name }}" 
+                  data-price="{{ raw_price }}"
+                  data-discount="{{ discount ? discount : 0 }}"
+                  data-final-price="{{ raw_special ? raw_special : raw_price }}"
+                  data-score="{{ rating }}"
+                  data-user-score="{{ user_rating }}"
+                  data-label="{{ product_id }}"
+                  data-structure="{{ sostav }}"
+                  data-description="{{ description }}"
+                  data-image="{{ thumb }}"
+                  data-add-images={{ add_images ? add_images|json_encode() : "[]" }}
+                  data-quantity="{{ quantity }}" 
+                  {% for attribute in attributes %}
+                    data-{{ attribute.label }}="{{ attribute.text }}" 
+                  {% endfor %}
+                  data-sign="plus">в корзину <span class="product-btn-plus-icon">{{ include('smartfood/template/common/svg/v2/white_plus_icon.twig') }}</span></button>
+                <div class="p-card-count-wrapper">
+                  <button class="btn p-0 p-card-minus-btn minus-btn bg-dark-green text-white" 
+                    data-id="{{ product_id }}" 
+                    data-sign="minus">
+                    {{ include ('smartfood/template/common/svg/minus2_icon.twig') }}
+                  </button>
+                  <div class="p-card-count count-group" data-id="{{ product_id }}">1</div>
+                  <button class="btn p-0 p-card-plus-btn plus-btn bg-dark-green text-white" 
+                    data-id="{{ product_id }}" 
+                    data-sign="plus">
+                    {{ include ('smartfood/template/common/svg/plus2_icon.twig') }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="absent-card-curtain"></div>
+  </div>
+</div>

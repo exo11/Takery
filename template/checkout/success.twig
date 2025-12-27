@@ -1,0 +1,44 @@
+{{ header }}
+<main class="main">
+  <div class="payment-success-wrapper mx-auto mt-5 mb-5 p-3 p-sm-5">
+    <div class="text-center border-bottom">
+      <h3 class="payment-success-title">Спасибо за заказ! 
+        <span>{{ include('smartfood/template/common/svg/celebration_icon.twig') }}</span>
+      </h3>
+      <p>Уведомления о состоянии заказа мы будем присылать на <br>
+        <span class="dark-green">{{ customer_email }}</span>
+      </p>
+    </div>
+    <div class="d-flex flex-wrap jusify-content-around align-items-center border-bottom pt-3">
+      <div class="w-50"><strong>Заказ #<span>{{ order_id }}</span></strong></div>
+      <div class="payment-success-print p-0 btn text-info text-right w-50" onclick="window.print();">Распечатать заказ</div>
+      <p class="w-100"></p>
+    </div>
+    <div class="border-bottom pt-3">
+      <p class=""><strong>{{ address }}</strong></p>
+      <p class="">Когда заказ будет готов, мы пришлем вам уведомление по смс.</p>
+      <p class=""><strong>Статус платежа: {{ status }}</strong></p>
+      <p class="">{{ payment_method }}</p>
+      <p class="">Итого {{ total }}</p>
+    </div>
+    <div class="border-bottom pt-3 pb-3">
+      <p class=""><strong>Ваш заказ</strong></p>
+      {% if products %}
+        {% for product in products %}
+          <div class="mb-2 d-flex align-items-center">
+            <img src="{{ product.image }}" class="payment-success-img" alt="{{ product.name }}" style="object-fit: cover;">
+            <p class="pl-5">{{ product.name }} x {{ product.quantity }}</p>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div class="payment-contacts">
+      <p class="mt-5"><strong>Возникли вопросы?</strong></p>
+      <p>Мы всегда рады помочь и ответить на любые вопросы.</p>
+      <p>Телефон: <a class="dark-green" href="tel: {{ telephone }}">{{ telephone }}</a></p>
+      <p>Почта: <a class="dark-green" href="mailto: {{ email }}">{{ email }}</a></p>
+      <a class="btn btn-light border shadow-sm px-4 py-2" href="{{ continue }}">Продолжить покупки</a>
+    </div>
+  </div>
+</main>
+{{ footer }}

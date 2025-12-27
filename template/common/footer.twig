@@ -1,0 +1,112 @@
+{#-- LANDING-FOOTER --#}
+    
+{% if is_home > 0 %}
+  <footer class="landing-footer"></footer>
+{% else %}
+
+  </div>
+
+  {#-- BASKET-MOBILE-BTN --#}
+
+  {% if office > 0 or home > 0 or prime > 0 %}
+    <div class="basket-m-btn-wrapper justify-content-center bg-white border-top shadow-sm px-2">
+      <button class="basket-m-btn btn text-white w-100 mt-2 mb-2 py-3 d-flex justify-content-between">
+        <span class="ml-1">Корзина</span>
+        <span class="mr-1">
+          <span class="basket-btn-price"></span>
+          <span class="ruble">&#8399;</span>
+        </span>
+      </button>
+    </div>
+  {% endif %}
+
+  {#-- FOOTER --#}
+
+  {#<footer class="footer">
+    <div class="footer-row border py-5 shadow-sm">
+      <div class="text-center footer-work-time pb-4">
+        <span class="text-nowrap">Режим работы:</span>
+        <span class="text-nowrap"> {{ open }}</span>
+      </div>
+      <div class="footer-link-row d-flex flex-wrap justify-content-center text-center mx-auto">
+      {% if informations %}
+        {% for information in informations %}
+          <a class="d-block text-nowrap  px-4 pb-2" href="{{ information.href }}">{{ information.title }}</a>
+        {% endfor %}
+      {% endif %}
+      </div>
+      <div class="text-center pt-4">
+       {{ include('smartfood/template/common/svg/takery.twig') }}
+      </div>
+    </div>
+  </footer>#}
+
+  <footer class="footer">
+    <div class="footer-row mx-auto text-white">
+      <div class="footer-logo">
+        {{ include('smartfood/template/common/svg/takery_white.twig') }}
+      </div>  
+      <div class="footer-contacts">
+        <a class="footer-phone text-decoration-none text-white" href="tel: {{ telephone }}">{{ telephone }}</a>
+        <a class="footer-mail text-decoration-none text-white" href="mailto: {{ email }}">{{ email }}</a>
+      </div>
+      <span class="footer-work-time text-nowrap"> {{ open }}</span>
+      <button class="footer-contacts-btn btn text-white">Связаться с нами</button>
+    </div>
+  </footer>
+  </div>
+
+{% endif %}
+  
+{#-- SCRIPTS --#}
+
+{% for script in scripts %}<script src="{{ script }}" type="text/javascript"></script>{% endfor %}
+<script src="https://code.jquery.com/jquery-3.1.1.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script>
+<script src="catalog/view/javascript/common.js" type="text/javascript"></script>
+{#<link href="https://cdn.jsdelivr.net/npm/suggestions-jquery@21.6.0/dist/css/suggestions.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/suggestions-jquery@21.6.0/dist/js/jquery.suggestions.min.js"></script>
+<script src="catalog/view/javascript/jquery.maskedinput.min.js" type="text/javascript"></script>
+<script>$(document).ready(function(){ $('input[type="tel"]').mask("(999)999 99 99", {placeholder:"X"});})</script>#}
+<!--Start of PopMechanic script-->
+<script id="popmechanic-script" src="https://static.popmechanic.ru/service/loader.js?c=34425"></script>
+<!--End of PopMechanic script-->
+
+{#-- SMARTFOOD-SCRIPTS --#}
+
+<script type="text/javascript" src="catalog/view/theme/smartfood/js/functions.js?3"></script>
+{% if is_home > 0 %}
+  <script type="text/javascript" src="catalog/view/theme/smartfood/js/landing.js?2"></script>
+{% else %}
+  <script type="text/javascript" src="catalog/view/theme/smartfood/js/decoration.js?3"></script>
+  {% if account > 0 %}
+    <script type="text/javascript" src="catalog/view/theme/smartfood/js/profile.js?3"></script>
+    <script type="text/javascript" src="catalog/view/theme/smartfood/js/targets.js"></script>
+  {% else %}
+    <script type="text/javascript" src="catalog/view/theme/smartfood/js/auth.js?14"></script>
+    {% if office > 0 %}
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/basket.js?5"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/bigCard.js?1"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/order.js?6"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/officeOrder.js?14"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/officeChoice.js?3"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/calorieCalc.js?1"></script>
+    {% elseif home > 0 %}
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/basket.js"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/order.js"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/homeOrder.js"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/homeChoice.js"></script>
+    {% elseif prime > 0 %}
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/basket.js"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/order.js"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/officeOrder.js"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/officeChoice.js"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/targets.js"></script>
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/prime.js"></script>
+    {% else %}
+      <script type="text/javascript" src="catalog/view/theme/smartfood/js/clean.js"></script>
+    {% endif %}
+  {% endif %}
+{% endif %}
+</body>
+</html>

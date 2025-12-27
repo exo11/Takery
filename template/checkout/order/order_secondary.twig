@@ -1,0 +1,137 @@
+<div class="order-secondary-wrapper">
+  {#-- Promocode --#}
+  <div class="order-promocode-wrapper order-promocode-show mb-4">
+    <div class="order-promocode-title-wrapper">
+      <div>Есть промокод или подарочный сертификат?</div>
+      <a class="order-promocode-link btn px-0 text-info">Введите код</a>
+    </div>
+    <div class="order-promocode-input-wrapper">
+      <label class="wrapper-label" for="orderPromoCode">
+        <i class="bi py-2 px-3 bi-grid-3x3-gap-fill form-el-icon dark-green"></i>
+        <input type="text" 
+          id="orderPromoCode" 
+          class="order-promocode-input f-control border-0" 
+          placeholder="ПРОМОКОД">
+        <button class="order-promocode-btn btn btn-light border-left px-3 px-sm-4 h-100">
+          <span class="d-none d-sm-inline">Применить</span>
+          <i class="bi bi-chevron-double-right dark-green d-sm-none d-inline"></i>
+        </button>
+      </label>
+      <div class="order-promocode-info-success w-100 mt-1">
+        <i class="bi bi-check-circle"></i>
+        <span>Скидка</span>
+        <span class="order-promocode-discount-sum"></span>
+        <span class="ruble">&#8399;</span>
+      </div>
+      <div class="order-promocode-info-error w-100 mt-1">
+        <i class="bi bi-x-circle"></i>
+        <span> Неверный промокод</span>
+      </div>
+    </div>
+  </div>
+  {#-- Comments --#}
+  <div class="order-comments mb-3">
+    <label for="orderComment">Коментарий</label>
+    <textarea class="form-control shadow-sm" id="orderComment" rows="5"></textarea>
+  </div>
+  {#-- Optional --#}
+  <div class="order-optional">
+    {#-- Cutlery-checkbox --#}
+    <div class="form-check order-cutlery-chekbox-wrapper mb-2">
+      <input class="form-check-input order-optional-checkbox mt-1" 
+        type="checkbox" 
+        id="cutleryCheck" 
+        value="1747"
+        data-id="1747"
+        data-title="Столовые приборы"
+        data-price="10"
+        data-final-price="10"
+        data-calories="0"
+        data-proteins="0"
+        data-fats="0"
+        data-carbs="0"
+        data-sign="plus">
+      <label class="form-check-label ml-1" for="cutleryCheck">СТОЛОВЫЕ ПРИБОРЫ 
+        <span>+ 10<span class="ruble ml-1">&#8399;</span></span>
+      </label>
+    </div>
+    {#-- Cutlery-row --#}
+    <div class="row mx-0 py-3 mb-3 order-cutleryCheck-row border rounded shadow-sm">
+      <div class="col-5 order-optional-title-wrapper d-flex">
+        <p class="order-optional-title my-auto">СТОЛОВЫЕ ПРИБОРЫ</p>
+      </div>
+      <div class="col-4 order-optional-count-wrapper d-flex">
+        <button class="btn p-0 order-optional-btn bg-dark-green text-white" 
+          data-sign="minus"
+          data-checkbox="cutleryCheck"
+          data-final-price="10"
+          data-id="1747">
+          {{ include ('smartfood/template/common/svg/minus2_icon.twig') }}
+        </button>
+        <div class="order-optional-count-circle">
+          <div class="order-optional-count px-2" 
+            data-count="0" 
+            data-id="1747">
+          </div>
+        </div>
+        <button class="btn p-0 order-optional-btn bg-dark-green text-white" 
+          data-sign="plus"
+          data-checkbox="cutleryCheck"
+          data-final-price="10"
+          data-id="1747">
+          {{ include ('smartfood/template/common/svg/plus2_icon.twig') }}
+        </button>
+      </div>
+      <div class="col-3 order-optional-price-wrapper d-flex">
+        <p class="order-optional-price my-auto" data-id="1747"></p>
+        <span class="ruble ml-1">&#8399;</span>
+      </div>
+    </div>
+    {#-- SaltPeper-checkbox --#}
+    <div class="form-check order-saltPepper-chekbox-wrapper">
+      <input class="form-check-input order-optional-checkbox" 
+        type="checkbox" 
+        id="saltPepperCheck" 
+        value="1748"
+        data-id="1748"
+        data-title="Соль и перец"
+        data-price="0"
+        data-final-price="0"
+        data-calories="0"
+        data-proteins="0"
+        data-fats="0"
+        data-carbs="0"
+        data-sign="plus">
+      <label class="form-check-label mt-1 ml-1" for="saltPepperCheck">СОЛЬ И ПЕРЕЦ</label>
+    </div>
+    {#-- SaltPeper-row --#}
+    <div class="row mx-0 py-3 order-saltPepperCheck-row border rounded shadow-sm">
+      <div class="col-5 order-optional-title-wrapper d-flex">
+        <p class="order-optional-title my-auto">СОЛЬ И ПЕРЕЦ</p>
+      </div>
+      <div class="col-4 order-optional-count-wrapper d-flex">
+        <button class="btn p-0 order-optional-btn bg-dark-green text-white" 
+          data-sign="minus"
+          data-checkbox="saltPepperCheck"
+          data-final-price="0"
+          data-id="1748">
+          {{ include ('smartfood/template/common/svg/minus2_icon.twig') }}
+        </button>
+        <div class="order-optional-count-circle">
+          <div class="order-optional-count px-2" 
+            data-count="0"
+            data-id="1748">
+          </div>
+        </div>
+        <button class="btn p-0 order-optional-btn bg-dark-green text-white" 
+          data-sign="plus"
+          data-checkbox="saltPepperCheck"
+          data-final-price="0"
+          data-id="1748">
+          {{ include ('smartfood/template/common/svg/plus2_icon.twig') }}
+        </button>
+      </div>
+      <div class="col-3 order-optional-price-wrapper d-flex"></div>
+    </div>
+  </div>
+</div>

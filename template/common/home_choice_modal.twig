@@ -1,0 +1,62 @@
+<div class="modal fade" id="homeChoiceModal" tabindex="-1" role="dialog" aria-labelledby="homeChoiceModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fs-17" id="homeChoiceModalLabel">ДАТА И АДРЕС</h5>
+        <button type="button" 
+          class="close" 
+          data-dismiss="modal" 
+          aria-label="Close">
+          <span aria-hidden="true"><i class="bi bi-x-circle"></i></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="home-choice-date my-3" data-date="">
+          <span class="home-choice-row-title mb-1">Выберите дату</span>
+          <button type="button" 
+            class="btn home-choice-date-btn shadow-sm" 
+            data-number="0" 
+            data-date="">
+            <i class="bi bi-check2-circle"></i>
+            <span class="home-choice-date-btn-text"></span>
+          </button>
+          <button type="button" 
+            class="btn home-choice-date-btn shadow-sm" 
+            data-number="1" 
+            data-date="">
+            <i class="bi bi-check2-circle"></i>
+            <span class="home-choice-date-btn-text"></span>
+          </button>
+          <button type="button" 
+            class="btn home-choice-date-btn shadow-sm" 
+            data-number="2" 
+            data-date="">
+            <i class="bi bi-check2-circle"></i>
+            <span class="home-choice-date-btn-text"></span>
+          </button>
+        </div>
+        <div class="home-choice-address mb-3">
+          <span class="home-choice-row-title mb-1">Введите адрес</span>
+          {% if logged %}
+            <label class="wrapper-label">
+              <i class="bi bi-house-fill py-2 px-3 form-el-icon"></i>  
+              <input type="text" 
+                class="home-choice-input-address f-control my-2 w-100 border-0" 
+                placeholder="АДРЕС ДОСТАВКИ" 
+                value="{{ address }}">
+            </label>
+          {% else %}
+            <label class="wrapper-label">
+              <i class="bi bi-house-fill py-2 px-3 form-el-icon"></i>  
+              <input type="text" 
+                class="home-choice-input-address f-control my-2 w-100 border-0" 
+                placeholder="АДРЕС ДОСТАВКИ" 
+                value="">
+            </label>
+          {% endif %}  
+        </div>
+        <a class="home-choice-modal-btn btn mt-4 mb-3 py-3 shadow-sm">Отправить</a>
+      </div>
+    </div>
+  </div>
+</div>

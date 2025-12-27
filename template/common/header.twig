@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<!--[if IE 8 ]><html dir="{{ direction }}" lang="{{ lang }}" class="ie8"><![endif]-->
+<!--[if IE 9 ]><html dir="{{ direction }}" lang="{{ lang }}" class="ie9"><![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!-->
+<html dir="{{ direction }}" lang="{{ lang }}">
+<!--<![endif]-->
+
+{#-- HEAD --#}
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  {{ include('smartfood/template/common/workAroundJS.twig') }} {#-- scripts --#}
+  <link rel="icon" href="catalog/view/theme/smartfood/img/fav.png" type="image/png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  {% if is_home > 0 %}
+    <link rel="stylesheet" href="catalog/view/theme/smartfood/stylesheet/landing.css">
+  {% else %}
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600;700&family=PT+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="catalog/view/theme/smartfood/stylesheet/style.css?10">
+  {% endif %}
+  <title>{{ title }}</title>
+  <base href="{{ base }}" />
+  {% if description %}
+  <meta name="description" content="{{ description }}" />
+  {% endif %}
+  {% if keywords %}
+  <meta name="keywords" content="{{ keywords }}" />
+  {% endif %}
+  {% for style in styles %}
+  <link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}" />
+  {% endfor %}
+  {% for script in scripts %}
+  <script src="{{ script }}" type="text/javascript"></script>
+  {% endfor %}
+  {% for link in links %}
+  <link href="{{ link.href }}" rel="{{ link.rel }}" />
+  {% endfor %}
+  {% for analytic in analytics %}
+  {{ analytic }}
+  {% endfor %}
+</head>
+
+{#-- BODY --#}
+
+{% if is_home > 0 %}
+  <body class="landing-body">
+    {{ include ('smartfood/template/common/preloader.twig') }}
+    {% include "smartfood/template/common/office_choice_modal.twig" %}
+    <header class="land-header">
+      <nav class="land-nav nav">
+        <a class="navbar-brand pl-3" href=".">
+          <img class="takery-brand" src="image/catalog/landing/img/logo_orig.svg" alt="{{ title }}" >
+        </a>
+        {#<a class="nav-link" href="index.php?route=product/office">ЗАКАЗАТЬ</a>#}
+        <button class="btn nav-link office-link">ВЫБРАТЬ ОФИС</button>
+        <button class="btn nav-link contacts-link">КОНТАКТЫ</button>
+      </nav>
+      <nav class="land-nav-mob">
+        <span class="land-nav-mob-title">МЕНЮ</span>
+        <i class="land-nav-mob-burger bi bi-list"></i>
+        <i class="land-nav-mob-close bi bi-x"></i>
+      </nav>
+      <nav class="land-nav-mob-collapse">
+        <a class="navbar-brand" href=".">
+          <img class="takery-brand" src="image/catalog/landing/img/logo_orig.svg" alt="{{ title }}" >
+        </a>
+        {#<a class="nav-link" href="index.php?route=product/office">ЗАКАЗАТЬ</a>#}
+        <button class="btn w-100 nav-link office-link">ВЫБРАТЬ ОФИС</button>
+        <button class="btn w-100 nav-link contacts-link">КОНТАКТЫ</button>
+      </nav>
+    </header>
+{% else %}
+   
+{% set _cl = office > 0 ? 'office-body' : home > 0 ? 'home-body' : prime > 0 ? 'prime-body' : '' %}
+
+<body class="body {{ _cl }} position-relative" 
+  data-user-nutrients='{{ nutrients ? nutrients : "" }}' 
+  data-auth="{{ customer_phone }}" 
+  data-menu="" 
+  data-office="{{ delivery_office }}"
+  data-user-icebox="{{ customer_friedge_id }}"
+  data-user-name=""
+  data-prime="test">
+
+{#-- PRELOADER --#}
+
+{{ include ('smartfood/template/common/preloader.twig') }}
+
+{#-- NON-WORK-TIME-CURTAIN --#}
+
+{% set _non_work_day = (now|date("w", "Europe/Moscow") == 6) or (now|date("w", "Europe/Moscow") == 0) %}
+{% set _non_work_time = (now|date("H", "Europe/Moscow") < 9) or (now|date("H", "Europe/Moscow") >= 18) %}
+
+{% if (office > 0 or home > 0 or prime > 0) and (_non_work_day or _non_work_time) %}
+  <div class="non-work-time-curtain">
+    <div class="non-work-time-curtain-content">
+      <div class="non-work-time-curtain-content-left">
+        <a class="navbar-brand mb-3" href="index.php?route=product/office">
+          {{ include('smartfood/template/common/svg/takery.twig') }}
+        </a>
+        <h1 class="non-work-time-curtain-title">МЫ РАБОТАЕМ С 9:00 ДО 18:00</h1>
+        <h5 class="non-work-time-curtain-subtitle dark-green">Будем рады видеть вас утром!</h5>
+      </div>
+      <div class="non-work-time-curtain-content-right bg-dark-green">
+        <img src="catalog/view/theme/smartfood/img/non-work-time-curtain-img.png" class="non-work-time-curtain-img" alt="">
+      </div>
+      <input type="number" class="non-work-time-curtain-input" data-code="">
+    </div>
+  </div>
+{% endif %}
+
+{#-- MODALS --#}
+
+{% if account > 0 %} 
+  {#{% include "smartfood/template/account/target_modal.twig" with custom_fields %}#}
+  {{ include ('smartfood/template/common/info_modal.twig') }}
+  {{ include ('smartfood/template/common/calc_menu_modal.twig') }}
+{% elseif information and information > 0 %}
+  {{ include('smartfood/template/account/auth_modals.twig') }}
+{% else %} 
+  {{ include('smartfood/template/account/auth_modals.twig') }}
+  {{ include('smartfood/template/product/big_product_card_modal.twig') }}
+  {{ include('smartfood/template/common/order_changes_modal.twig') }}
+  {% if office > 0 %}
+    {{ include('smartfood/template/common/icebox_modal.twig') }}
+    {#{% include "smartfood/template/common/office_choice_modal.twig" with {'logged': 'offices'}  %}#}
+  {% elseif home > 0 %}
+    {#{% include "smartfood/template/common/home_choice_modal.twig" with {'logged': 'address'}  %}#}
+  {% elseif prime > 0 %} 
+    {#{% include "smartfood/template/account/target_modal.twig" with custom_fields %}#}
+    {{ include('smartfood/template/common/calc_menu_modal.twig') }}
+    {{ include('smartfood/template/common/buy_prime_modal.twig') }}
+    {{ include('smartfood/template/common/icebox_modal.twig') }}
+    {#{% include "smartfood/template/common/office_choice_modal.twig" with {'logged': 'offices'}  %}#}
+  {% endif %}
+{% endif %}
+
+{#-- BIG-CONTAINER --#}
+
+{% set _cl = office > 0 or home > 0 or prime > 0 ? 'trade-cont' : '' %}
+{% set _atr = office > 0 ? 'office' : home > 0 ? 'home' : prime > 0 ? 'prime' : 'none' %}  
+
+<div class="container-fluid {{ _cl }} big-cont" data-link="{{ _atr }}">   
+
+{#-- GENERAL-WRAPPER --#}
+
+<div class="general-wrapper">
+
+{#-- HEADER --#}  
+<div class="fixed-header-wrapper">
+<header class="header">
+  {% set _cl = account > 0 or information > 0  ? 'shadow-sm' : '' %}
+  <div class="general-nav-wrapper d-flex bg-white {{ _cl }}">
+    <nav class="general-nav navbar navbar-light bg-white">
+      <a class="navbar-brand" href="index.php?route=product/office">
+        {{ include('smartfood/template/common/svg/takery.twig') }}
+      </a>
+        
+        {#-- PAGE-NAV --#}
+        
+        <div class="navbar-nav page-general-nav flex-fill">
+          {#-- OFFICE-LINK --#}
+          <div class="d-flex">
+            <a class="nav-item nav-link general-nav-link office-choice-nav-item {{ office > 0 ? 'office-choice-link' : '' }}" 
+              {% if office == 0 %} href="index.php?route=product/office" {% endif %}
+              data-link="office" 
+              data-office="{{ delivery_office and office > 0 ? delivery_office : '' }}">
+              {{ include('smartfood/template/common/svg/v2/green_geo_icon.twig') }}
+              <span class="mx-2"> {{ delivery_office and office > 0 ? delivery_office : office > 0 ? 'Выбор офиса' : 'Доставка за 15 мин'}} </span>
+              {{ include('smartfood/template/common/svg/v2/down_green_arrow_icon.twig') }}
+            </a>
+            {% if office > 0 %}
+              <button class="btn nav-link text-dark cal-calc-link ml-4 g-nav-anchor" data-link="#cal-calc-cont">
+                {{ include('smartfood/template/common/svg/v2/green_calc_icon.twig') }}
+                <span class="ml-2">Худей с нами</span>
+              </button>
+              <button class="btn nav-link text-dark how-link ml-4 g-nav-anchor" data-link="#how-work-cont">
+                {{ include('smartfood/template/common/svg/v2/green_small_question_circle_icon.twig') }}
+                <span class="ml-2">Как это работает?</span>
+              </button>
+            {% endif %}
+          </div>
+          
+          <div class="d-flex">
+            {#-- BONUS --#}
+            <div class="nav-bonus-wrapper {{ logged ? '' : 'd-none'}}">
+              <div class="nav-bonus-circle">
+                <span class="nav-bonus-icon">{{ include('smartfood/template/common/svg/v2/white_t_icon.twig') }}</span>
+              </div>
+              <span class="nav-bonus-number" data-bonus="{{ points }}">{{ points }}</span>
+            </div>
+            {#-- BASKET --#}
+            {% if office > 0 %}
+              <button class="btn nav-link text-dark basket-link">
+                {{ include('smartfood/template/common/svg/v2/green_basket_icon.twig') }}
+                <span class="ml-3">Корзина</span>
+              </button>
+            {% endif %}
+          </div>
+          
+          {#-- RATIONS-LINK --#}
+          {#<a class="nav-item nav-link general-nav-link rations-link pl-3 pl-lg-0" 
+            href="https://takery-dekart.company.site"
+            data-link="rations">
+            {{ include('smartfood/template/common/svg/nabory_icon.twig') }}
+            <span class="text-dark">РАЦИОНЫ</span>
+          </a> #}
+          {#-- HOME-LINK --#}
+          {#<a class="nav-item nav-link general-nav-link {{ home > 0 ? 'home-choice-link' : ''}}" 
+            {% if home == 0 %} href="index.php?route=product/home" {% endif %}
+            data-link="home" 
+            data-date="{{ delivery_date and home > 0 ? delivery_date : ''}}" 
+            data-address="{{ delivery_address and home > 0 ? delivery_address : '' }}">
+            {{ include('smartfood/template/common/svg/rations_icon.twig') }}
+            {{ delivery_date and delivery_address and home > 0 ? 'Дата и адрес' : 'Доставка домой' }}
+          </a>#}
+          {#-- PRIME-LINK --#}
+          {#<a class="nav-item nav-link general-nav-link {{ delivery_office and prime > 0 ? 'office-choice-link' : '' }}" 
+            {% if prime == 0 %} href="index.php?route=product/prime" {% endif %} 
+            data-link="prime" 
+            data-office="{{ delivery_office and prime > 0 ? delivery_office : '' }}">
+            {{ include('smartfood/template/common/svg/terminal_icon.twig') }}
+            {{ delivery_office and prime ? delivery_office : 'TakeryPrime' }}
+          </a>#}         
+        </div>
+                
+        {#-- AUTH-NAV --#}
+
+        <div class="navbar-nav auth-general-nav pl-4">  
+          {% if logged %}
+            {% if account > 0 %}
+              <a class="nav-item nav-link text-dark auth-exit-btn d-flex align-items-center mt-n2 mt-lg-0" href="{{ logout }}">
+                <i class="bi bi-box-arrow-left pr-1"></i>
+                <span>Выход</span>
+              </a>
+            {% else %}
+              <a class="nav-item nav-link text-dark profile-link d-inline" href="{{ account_log }}">
+                {{ include('smartfood/template/common/svg/account_icon.twig') }}<span class="profile-link-name ml-2 font-weight-bold d-none">{{ customer_name|upper }}</span>
+              </a>  
+            {% endif %}
+          {% else %}  
+            <button class="btn nav-item nav-link text-dark text-left fs-15 auth-link" data-toggle="modal" data-target="#authStartModal">
+              {{ include('smartfood/template/common/svg/account_icon.twig') }}<span class="ml-2 font-weight-bold  d-none">Авторизация</span>
+            </button>
+            <a class="nav-item nav-link text-dark profile-link" href="{{ account_log }}">
+              {{ include('smartfood/template/common/svg/account_icon.twig') }}<span class="profile-link-name ml-2 font-weight-bold  d-none">Профиль</span>
+            </a>  
+          {% endif %}
+        </div>
+        
+        <button class="g-nav-burger-btn btn">
+          {{ include('smartfood/template/common/svg/v2/green_burger_circle_icon.twig') }}
+        </button>
+      
+    </nav>
+
+    {#-- LOW-RES-BTNS --#}
+
+    {% if office > 0 or home > 0 or prime > 0 %}
+      <div class="g-nav-low-res-btns-wrapper d-none">
+      {% if home > 0 %}
+        <button class="btn nav-link text-dark home-choice-link home-choice-btn border" 
+          data-date="{{ delivery_date ? delivery_date : '' }}" 
+          data-address="{{ delivery_address ? delivery_address : '' }}" >
+          <i class="bi bi-house-fill home-choice-icon pr-1"></i>
+          <span class="home-choice-text pr-1"> Дата и адрес</span>
+          <i class="bi bi-chevron-double-down home-choice-icon"></i>
+        </button>  
+      {% else %}
+        <button class="btn nav-link text-dark office-choice-link office-choice-btn border" 
+          data-office="{{ delivery_office ? delivery_office : '' }}">
+          <i class="bi bi-geo-alt office-choice-icon dark-green pr-1"></i>
+          <span class="office-choice-text pr-1"> {{ delivery_office ? delivery_office : 'Офисы' }}</span>
+          <i class="bi bi-chevron-double-down office-choice-icon"></i>
+        </button>
+      {% endif %}  
+        <button class="btn nav-link text-dark basket-link border ml-1">
+          {{ include('smartfood/template/common/svg/basket_icon.twig') }}
+          <div class="d-inline">
+            <span class="basket-btn-price">0</span>
+            <span class="ruble">&#8399;</span>
+          </div>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+  
+  {#-- HEADER-MID-ROW + MENU-AND-CART--#}          
+  
+  {% if office > 0 or home > 0 or prime > 0 %}
+    {{ menu }}
+    {{ cart }}
+  {% else %}
+    <div class="category-nav shadow-sm px-xl-5 px-2 d-none">
+  	  <div class="nav-wrapper">
+        <div class="nav-hidden">
+          <nav class="nav c-nav flex-nowrap"></nav>
+        </div>
+        <div class="slider-prev bg-white shadow-sm"></div>
+        <div class="slider-next bg-white shadow-sm"></div>
+      </div>
+    </div>
+  {% endif %}
+</header>
+</div>
+<div class="shadow-header"></div>
+{% endif %}

@@ -1,0 +1,77 @@
+<div class="basket-m-btn-wrapper justify-content-center bg-white border-top shadow-sm">
+  <a class="basket-m-btn btn mt-2 mb-2 py-3 mx-2 d-flex justify-content-between">
+    <span class="ml-1">Корзина</span>
+    <span class="mr-1 basket-btn-price"></span>
+  </a>
+</div>
+ <footer class="footer">
+{% if is_home > 0 %}
+<div class="inner text-center">
+        <p class="lead">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim. Aliquam lorem ante, dapibus in, viverra quis, feugiat a, tellus. Phasellus viverra nulla ut metus varius laoreet.</p>
+        <p class="lead">Quisque rutrum. Aenean imperdiet. Etiam ultricies nisi vel augue. Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus. Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem. Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus. Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh. Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc, Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p> 
+        <p class="lead">Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu.</p> 
+</div>
+{% else %}
+
+     <div class="row footer-row margin-x-0 border shadow-sm bg-white">
+      <div class="col py-5 my-5">
+        <h1 class="display-4 text-center">Footer</h1>
+      </div>
+    </div>
+{% endif %}
+</footer>
+{% for script in scripts %}
+<script src="{{ script }}" type="text/javascript"></script>
+{% endfor %}
+</div>
+
+    <script src="https://code.jquery.com/jquery-3.1.1.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ho+j7jyWK8fNQe+A12Hb8AhRq26LrZ/JpcUGGOn+Y7RsweNrtN/tE3MoK7ZeZDyx" crossorigin="anonymous"></script>
+    <script type="text/javascript" src="catalog/view/theme/smartfood/js/decoration.js"></script>
+    <script type="text/javascript" src="catalog/view/theme/smartfood/js/auth.js"></script>
+    <script type="text/javascript" src="catalog/view/theme/smartfood/js/homeOrder.js"></script>
+    {% if home > 0 %}
+    <script type="text/javascript" src="catalog/view/theme/smartfood/js/homeChoice.js"></script>
+    {% endif %}
+    {% if office > 0 %}
+    <script type="text/javascript" src="catalog/view/theme/smartfood/js/officeChoice.js"></script>
+    {% endif %}
+
+    {% if prime > 0 %}
+    <script type="text/javascript" src="catalog/view/theme/smartfood/js/prime.js"></script>
+    {% endif %}
+<script src="catalog/view/javascript/common.js" type="text/javascript"></script>
+<script src="catalog/view/javascript/jquery.maskedinput.min.js" type="text/javascript"></script>
+<script>
+$(document).ready(function(){
+ /* $('input[type="tel"]').mask("(999)999-99-99");*/
+})
+</script>
+<script type="text/javascript" src="catalog/view/theme/smartfood/js/basket.js"></script>
+<script>
+{% if products %}
+
+/*const BASKET_old = new Basket(); */
+  {% for product in products %}
+
+    var etd_{{ product.product_id }} = {
+      id: {{ product.product_id }},
+      title: '{{ product.name }}',
+       {% for attribute in product.attributes %}
+       {% if attribute.label != '' %}
+          {{ attribute.label }}:"{{ attribute.text }}",
+       {% endif %}
+      {% endfor %}
+      price: {{ product.raw_price }},
+      finalPrice: {{ product.raw_price }},
+    }
+    var obj_{{ product.product_id }} = BASKET.createObj(etd_{{ product.product_id }},{{ product.quantity }});
+    BASKET.arr.push(obj_{{ product.product_id }});
+  {% endfor %}
+console.log(BASKET.arr);
+    BASKET.open();
+    BASKET.recalculate();
+{% endif %}
+</script>
+  </body>
+</html>

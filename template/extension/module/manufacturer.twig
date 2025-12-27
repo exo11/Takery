@@ -1,0 +1,13 @@
+ <div class="land-main-partners element-animation">
+      <div class="land-main-partners-titles text-center">
+        <div class="land-main-partners-top-title">КАЧЕСТВЕННАЯ ЕДА</div>
+        <div class="land-main-partners-bottom-title px-5">от проверенных поставщиков</div>
+      </div>
+      <div class="land-main-partners-icons row px-5 px-sm-1 px-xl-5 mx-auto justify-content-center">
+      {% for manufacturer in manufacturers %}
+        <div class="col-6 col-sm-5 px-4 px-lg-2 px-xl-4 mb-4 d-flex align-items-center justify-content-center">
+          <img src="{{ manufacturer.image }}" alt="{{ manufacturer.name }}" style="object-fit: cover;">
+        </div>
+      {% endfor %}
+      </div>
+    </div>

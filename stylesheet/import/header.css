@@ -1,0 +1,410 @@
+.fixed-header-wrapper {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1030;
+}
+
+.header {
+  margin: 0 auto;
+  max-width: 1637px;
+  box-shadow: 0px 12px 36px 0px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-header {
+  height: 90px;
+}
+
+.office-body .shadow-header {
+  height: 150px;
+}
+
+.office-body .order-stage .shadow-header {
+  height: 90px;
+}
+
+.general-nav {
+  z-index: 3;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  color: #5C5C5C;
+  padding-top: 0;
+  padding-top: 20px;
+  padding-left: 20px;
+  padding-bottom: 20px;
+}
+
+.office-body .general-nav {
+  padding-bottom: 0;
+}
+
+.general-nav .btn {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+}
+
+.fixed-header-wrapper .general-nav-wrapper {
+  position: relative;
+  z-index: 3;
+}
+
+.category-nav {
+  background: #fff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+  backdrop-filter: blur(30px);
+  padding-left: 20px;
+}
+
+.category-nav .st0 {
+  fill: #fff;
+}
+
+.category-title {
+  font-size: 1.3rem;
+}
+
+.header .content-row {
+  height: 200px;
+  background-color: #7ca943;
+}
+
+.takery-brand {
+  width: 136px;
+  height: 40px;
+}
+
+.g-nav-low-res-btns-wrapper {
+  position: absolute;
+  display: flex;
+  right: 76px;
+  top: 14px;
+}
+
+.c-nav {
+  transition: .5s;
+  align-items: center;
+}
+
+.c-nav .nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(121, 164, 71, 1);
+  box-shadow: 0px 4px 14px 0px rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  padding: 11px 32px;
+  margin-right: 13px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.c-nav .nav-item span {
+  white-space: nowrap;
+}
+
+.takery-nav-icon {
+  display: none;
+}
+
+.nav-wrapper {
+  position: relative;
+  
+}
+
+.nav-hidden {
+  overflow: hidden;
+}
+
+.slider-prev {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  width: 60px;
+  height: 60px;
+}
+
+.slider-next {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  width: 60px;
+  height: 60px;
+}
+
+.nav-wrapper:hover .slider-nav-h {
+  display: block;
+}
+
+.auth-general-nav,
+.page-general-nav {
+  display: none;
+}
+
+.g-nav-burger-btn {
+  margin-right: 10px;
+}
+
+.rations-nav-icon,
+.takery-nav-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.basket-link,
+.how-link,
+.cal-calc-link {
+  display: none;
+  z-index: 1050;
+}
+
+.auth-link svg,
+.profile-link svg {
+  width: 45px;
+  height: 45px;
+}
+
+.office-choice-nav-item {
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.office-choice-nav-item svg {
+  width: 16px;
+  height: 19px;
+ 
+}
+
+.nav-bonus-wrapper {
+  display: flex;
+  align-items: center;
+  padding-right: 25px;
+}
+
+.nav-bonus-circle {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #97BF4C 0%, #79A447 100%);
+  box-shadow: 0px 4px 14px 0px rgba(0, 0, 0, 0.05);
+}
+
+.nav-bonus-icon svg {
+  width: 10px;
+  height: 13px;
+  margin-top: -2px;
+}
+
+.nav-bonus-number {
+  font-size: 17px;
+  line-height: 19px;
+  padding-left: 7px;
+  color: #79A447;
+  font-weight: 700;
+}
+
+.office-body .order-stage .general-nav {
+  padding-bottom: 20px;
+}
+
+@media (min-width: 359px) {
+  .terminal-btn, 
+  .office-choice-btn,
+  .home-choice-btn {
+    display: flex;
+    align-items: center;
+  }
+
+}
+
+@media (min-width: 576px) {
+  .header {
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0px 12px 36px 0px rgba(151, 191, 76, 0.2);
+  }
+
+  .shadow-header {
+    height: 82px;
+  }
+
+  .office-body .shadow-header {
+    height: 177px;
+  }
+
+  .office-body .order-stage .shadow-header {
+    height: 82px;
+  }
+
+  .takery-brand {
+    width: 87.96px;
+    height: 25.82px;
+  }
+
+  .general-nav {
+    height: 82px;
+    padding: 0;
+    padding-left: 23px;
+    padding-right: 23px;
+  }
+
+  .category-nav {
+    background: rgba(151, 191, 76, 0.8);
+    box-shadow: 0px 12px 36px 0px rgba(151, 191, 76, 0.2);
+    border-radius: 0 0 20px 20px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16.37px;
+    padding-left: 5px;
+  }
+
+  .takery-nav-icon {
+    display: block;
+  }
+
+  .c-nav {
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 10px;
+    padding-left: 0;
+  }
+
+  .c-nav .nav-item {
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    box-shadow: none;
+    margin: 0;
+    padding: 0 20px;
+    max-width: 100px;
+  }
+
+  .c-nav .nav-item span {
+    white-space: normal;
+    margin-top: 10px;
+  }
+
+  .auth-general-nav,
+  .page-general-nav {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .page-general-nav {
+    justify-content: space-between;
+  }
+
+  .g-nav-burger-btn {
+    display: none;
+  }
+
+  .basket-link {
+    display: flex;
+    align-items: center;
+  }
+  
+  .office-body .order-stage .general-nav {
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .how-link {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (min-width: 992px) {
+  .shadow-header {
+    height: 82px;
+  }
+
+  .office-body .shadow-header {
+    height: 139px;
+  }
+
+  .office-body .order-stage .shadow-header {
+    height: 82px;
+  }
+
+  .terminal-btn, 
+  .office-choice-btn,
+  .home-choice-btn {
+     display: none;
+  }
+
+  .takery-brand {
+    width: 136px;
+    height: 40px;
+  }
+
+  .category-nav {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 19px;
+    box-shadow: none;
+  }
+
+  .rations-nav-icon,
+  .takery-nav-icon {
+    margin-right: 12px;
+  } 
+
+  .cal-calc-link {
+    display: flex;
+    align-items: center;
+  }
+
+  .c-nav {
+    height: 57px;
+    padding-left: 20px;
+  }
+
+  .c-nav .nav-item {
+    flex-direction: row;
+    align-items: center;
+    background: transparent;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    padding-right: 30px;
+    max-width: none;
+  }
+
+  .c-nav .nav-item span {
+    white-space: nowrap;
+    margin-top: 0;
+  }
+
+  .office-choice-nav-item {
+    margin-left: 30px;
+  }
+
+}
+
+@media (min-width: 1100px) {
+  .fixed-header-wrapper {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+

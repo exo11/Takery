@@ -1,0 +1,92 @@
+<div class="cal-calc-dynamic-cont-form">
+  <form class="cal-calc-form">
+    
+    <div class="cal-calc-form-group">
+    
+      <div class="form-group">
+        <label class="ccf-wrapper-label" for="calcGender"> 
+          <select id="calcGender" 
+            autocomplete="off"
+            class="ccf-form-el">
+            <option value="" hidden>Пол</option>
+            <option value="male">Мужской</option>
+            <option value="female">Женский</option>
+          </select>
+          <div class="ccf-el-icon">
+            {{ include('smartfood/template/common/svg/v2/down_green_arrow_icon.twig') }}
+          </div>
+        </label>
+      </div>
+      
+      <div class="form-group">
+        <label class="ccf-wrapper-label">
+          <input type="number" 
+            id="calcAge" 
+            class="ccf-form-el" 
+            placeholder="Возраст" 
+            value="">
+            <div class="ccf-el-icon">
+              {{ include('smartfood/template/common/svg/v2/green_calendar_icon.twig') }}
+          </div>
+        </label>
+      </div>
+    
+      <div class="form-group">
+        <label class="ccf-wrapper-label">
+          <input type="number" 
+            id="calcHeight" 
+            class="ccf-form-el" 
+            placeholder="Рост, см" 
+            value="">
+        </label>
+      </div>
+    
+      <div class="form-group">
+        <label class="ccf-wrapper-label">
+          <input type="number" 
+            id="calcWeight" 
+            class="ccf-form-el" 
+            placeholder="Текущий вес, кг" 
+            value="">
+        </label>
+      </div>
+    
+      <div class="form-group cal-calc-activity-form-group">
+        <label class="ccf-wrapper-label" for="calcActivity"> 
+          <select id="calcActivity" 
+            autocomplete="off"
+            class="ccf-form-el">
+            <option value="" hidden>Выбрать активность</option>
+            <option value="low">Cлабая</option>
+            <option value="middle">Средняя</option>
+            <option value="high">Высокая</option>
+          </select>
+          <div class="ccf-el-icon">
+            {{ include('smartfood/template/common/svg/v2/down_green_arrow_icon.twig') }}
+          </div>
+        </label>
+      </div>
+    
+    </div>
+     
+    <div class="cal-calc-activity-radio">
+      <h5 class="cal-calc-activity-title">Активность</h5>
+      <div class="form-check">
+        <input class="form-check-input calcActivityRadio" type="radio" name="activityRadio" id="activityRadioLow" value="low" checked>
+        <label class="form-check-label" for="activityRadioLow">Cлабая</label>
+        <div class="cal-calc-activity-description">Сидячая  работа, отсутсвие занятий или выполнение легких упраажннений</div>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input calcActivityRadio" type="radio" name="activityRadio" id="activityRadioMiddle" value="middle">
+        <label class="form-check-label" for="activityRadioMiddle">Средняя</label>
+        <div class="cal-calc-activity-description">Активная работа, занятия в зале до 3-х раз в неделю</div>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input calcActivityRadio" type="radio" name="activityRadio" id="activityRadioHigh" value="high">
+        <label class="form-check-label" for="activityRadioHigh">Высокая</label>
+        <div class="cal-calc-activity-description">Физически аквтиная работа или интенсивные тренировки в зале 3-5 раз в неделю</div>
+      </div>
+    </div>
+  
+  </form>
+</div>

@@ -1,0 +1,18 @@
+{{ header }}
+<main class="main">
+  <div class="payment-error-wrapper mx-auto mt-5 mb-5 p-5">
+    <div class="payment-error-content">
+      <span>Что-то пошло не так с оплатой...</span>
+      <span>{{ include('smartfood/template/common/svg/sad_smile_icon.twig') }}</span>
+      <a href="{{ action }}"><span>попробуйте повторить.</span></a>
+    </div>
+    <div class="payment-contacts">
+      <p class="mt-5"><strong>Возникли вопросы?</strong></p>
+      <p>Мы всегда рады помочь и ответить на любые вопросы.</p>
+      <p>Телефон: <a class="dark-green" href="tel: {{ telephone }}">{{ telephone }}</a></p>
+      <p>Почта: <a class="dark-green" href="mailto: {{ email }}">{{ email }}</a></p>
+      <a class="btn btn-light border shadow-sm px-4 py-2" href="{{ continue }}">Продолжить покупки</a>
+    </div>
+  </div>
+</main>
+{{ footer }}

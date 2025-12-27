@@ -1,0 +1,43 @@
+<div class="modal fade" id="officeChoiceModal" tabindex="-1" role="dialog" aria-labelledby="officeChoiceModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title" id="officeChoiceModalLabel">Выберите офис</h5>
+        <button type="button" 
+          class="close" 
+          data-dismiss="modal" 
+          aria-label="Close">
+          <span aria-hidden="true"><i class="bi bi-x-circle"></i></span>
+        </button>
+      </div>
+      <div class="modal-body">
+      {% if offices %}
+        {% for office in offices %}
+          <div class="card mb-3 shadow-sm office-choice-card" 
+            data-office="{{ office.name }}" 
+            data-office_id="{{ office.office_id }}" 
+            data-location_id="{{ office.location_id }}">
+            <div class="row mx-0">
+              <div class="col-6 col-sm-4 office-choice-img" style="background-image: url({{ office.image }});"></div>
+              <div class="col-6 col-sm-8">
+                <div class="card-body pl-0">
+                  <h5 class="card-title">{{ office.name }}</h5>
+                  <p class="card-text">{{ office.address }}</p>
+                  <span class="card-link">
+                    <small class="text-info office-choice-card-link" 
+                      data-office="{{ office.name }}" 
+                      data-office_id="{{ office.office_id }}" 
+                      data-location_id="{{ office.location_id }}">
+                      Выбрать
+                    </small>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

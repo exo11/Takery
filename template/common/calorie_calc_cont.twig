@@ -1,0 +1,91 @@
+<div class="calorie-calc">
+	<div class="cal-calc-cont" id="cal-calc-cont">
+	  
+	  <div class="cal-calc-titles-row">
+	  	<h3 class="cal-calc-titles-row-main-title">Худейте с нами</h3>
+	  	<h5 class="cal-calc-titles-row-sub-title">Введите свои данные, и мы подберем для вас комфортный план похудения</h5>
+		  <h5 class="cal-calc-titles-row-how-title">Как это работает?</h5>
+	  	<ul class="cal-calc-titles-list">
+	  		<li class="cal-calc-titles-list-item">
+	  			<div class="cal-calc-titles-list-item-circle"></div>
+	  			<div class="cal-calc-titles-list-item-text">Введите свои данные, и мы подберем для вас комфортный план похудения</div>
+	  		</li>
+	  		<li class="cal-calc-titles-list-item">
+	  			<div class="cal-calc-titles-list-item-circle"></div>
+	  			<div class="cal-calc-titles-list-item-text">Больше не надо думать о подборе еды, КБЖУ и диете — мы все рассчитаем за вас</div>
+	  		</li>
+	  		<li class="cal-calc-titles-list-item">
+	  			<div class="cal-calc-titles-list-item-circle"></div>
+	  			<div class="cal-calc-titles-list-item-text">Худейте, питайтесь вкусной, полезной и разнообразной едой</div>
+	  		</li>
+	  	</ul>
+	  </div>
+	  
+	  <div class="cal-calc-row" data-state="0">
+	  	
+	  	<div class="cal-calc-row-state-numbers">
+	  		<div class="cal-calc-row-state-number-wrapper cal-calc-state-number-form">
+	  			<div class="cal-calc-row-state-number">1</div>
+	  		</div>
+	  		<div class="cal-calc-row-state-number-wrapper cal-calc-state-number-line">
+	  			<div class="cal-calc-row-state-number">2</div>
+	  		</div>
+	  		<div class="cal-calc-row-state-number-wrapper cal-calc-state-number-cards">
+	  			<div class="cal-calc-row-state-number">3</div>
+	  		</div>
+	  		<div class="cal-calc-row-state-number-wrapper cal-calc-state-number-result">
+	  			<div class="cal-calc-row-state-number">4</div>
+	  		</div>
+	  	</div>
+
+	  	{{ include ('smartfood/template/common/calorie_calc/form.twig') }}
+	  	{{ include ('smartfood/template/common/calorie_calc/line.twig') }}
+	  	{{ include ('smartfood/template/common/calorie_calc/cards.twig') }}
+	  	{{ include ('smartfood/template/common/calorie_calc/result.twig') }}
+			
+	  	<button class="btn cal-calc-row-btn">
+	  		<span>далее</span>
+		    {{ include('smartfood/template/common/svg/v2/right_arrow_icon.twig') }}
+	  	</button>
+		  <div class="cal-calc-result-btn-wrapper">	
+		  	<button class="btn cal-calc-again-btn"><span>рассчитать заново</span></button>
+		  	<button class="btn cal-calc-begin-btn"><span>начать худеть</span></button>
+	    </div>
+	    
+      <div class="cal-calc-decor-img-cont">
+        <div class="cal-calc-decor-img-wrapper">
+          <img class="cal-calc-decor-img-woman" src="catalog/view/theme/smartfood/img/cal-calc-woman.png" alt="">
+          <img class="cal-calc-decor-img-man" src="catalog/view/theme/smartfood/img/cal-calc-man.png" alt="">
+          <img class="cal-calc-decor-img-icons" src="catalog/view/theme/smartfood/img/cal-calc-icons.png" alt="">
+				</div>  
+      </div>
+
+      <div class="cal-calc-how-curtain">
+      	<div class="cal-calc-how-row">
+      		<div class="cal-calc-how-wrapper">
+      			<h5 class="cal-calc-how-title">Как это работает?</h5>
+      			<div class="cal-calc-how-list-description">Мы берём среднее значение идеального веса полученное на основе 10 популярных формул таких как:</div>
+      			<ul class="cal-calc-how-list">
+      				<li>Формула Роберта Купера</li>
+							<li>Формула Лоренца</li>
+							<li>Формула Миллера</li>
+							<li>Формула Робинсона</li>
+							<li>Индекс Брока</li>
+							<li>Формула Хамви</li>
+							<li>Формула Наглера</li>
+							<li>Формула Девина</li>
+							<li>Индекс Брока-Бругша</li>
+							<li>Индекс Брока c учетом возраста</li>
+      			</ul>
+      			<button class="btn cal-calc-how-curtain-btn">
+					    {{ include('smartfood/template/common/svg/v2/left_arrow_icon.twig') }}
+					    <span>понятно</span>
+						</button>
+      		</div>
+      	</div>
+      </div>
+	  
+    </div>
+	
+	</div>  
+</div>

@@ -1,0 +1,55 @@
+<div class="basket border shadow-sm text-center"> 
+  <div class="basket-wrapper bg-white">
+    <div class="row w-100 mx-0 basket-header bg-white">
+      <div class="d-flex justify-content-between align-items-center w-100 mb-2 shadow-sm">
+        <div class="d-flex ml-4">
+          {{ include ('smartfood/template/common/svg/basket_icon.twig') }}
+          <h5 class="ml-2">Корзина</h5>
+        </div>
+        <div class="basket-header-close mr-4">
+          <i class="bi bi-x-circle"></i>
+        </div>
+      </div>
+    </div>
+    <div class="w-100 basket-chart-header pl-2 pt-3 text-left bg-white">Калорийность на порцию</div>
+    {{ include ('smartfood/template/common/basket_chart.twig') }}
+    <div class="row margin-x-0 basket-content-row d-block"></div>
+  </div>
+  <div class="basket-btn-wrapper justify-content-center bg-white">
+    <button class="basket-btn btn mt-3 mb-2 py-3 d-flex justify-content-between text-white">
+      <span class="ml-1">Заказать</span>
+      <span class="mr-1">
+        <span class="basket-btn-price"></span>
+        <span class="ruble">&#8399;</span>
+      </span>
+    </button>
+  </div>
+  <div class="basket-img-wrapper position-absolute align-items-center justify-content-center bg-white">
+    {#<img src="catalog/view/theme/smartfood/img/basket-3.png" class="basket-img">#}
+    <div class="basket-img-content">
+      {{ include ('smartfood/template/common/svg/cart_icon.twig') }}
+      <div class="basket-img-text mx-5 mt-5">Добавьте продукты в корзину, чтобы узнать калорийность и заказать</div>
+    </div>
+  </div>
+</div>
+
+{#{% if products %}
+  {% for product in products %}
+  <div class="row basket-product-row" data-id="{{ product.product_id }}" data-key="{{ product.cart_id }}">
+    <div class="col-5 basket-product-title-wrapper">
+      <p class="basket-product-title">{{ product.name }}</p>
+    </div>
+    {% if product.pack > 0 %}
+    <div class="col-3 basket-product-price-wrapper"><p class="basket-product-price">{{ product.price }}</p></div>
+    <div class="col-4 basket-prime-minus-btn-wrapper"><a href="#" class="basket-prime-minus-btn prime-minus-btn" data-id="{{ product.product_id }}" data-key="{{ product.cart_id }}"data-sign="minus"><i class="bi bi-x-circle"></i></a></div>
+    {% else %}
+    <div class="col-4 basket-product-count-wrapper">
+      <a href="#" class="minus-btn" data-id="{{ product.product_id }}" data-key="{{ product.cart_id }}" data-sign="minus">-</a>
+      <div class="basket-product-count count-group" data-id="{{ product.product_id }}" data-key="{{ product.cart_id }}">{{ product.quantity }}</div>
+      <a href="#" class="plus-btn" data-id="{{ product.product_id }}" data-key="{{ product.cart_id }}" data-sign="plus">+</a>
+    </div>
+    <div class="col-3 basket-product-price-wrapper"><p class="basket-product-price">{{ product.price }}</p></div>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% endif %}#}

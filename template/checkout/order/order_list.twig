@@ -1,0 +1,107 @@
+<div class="order-list-wrapper col-lg-5 col-xl-4 bg-light rounded">
+	<div class="order-list">
+		<div class="order-list-header py-3">
+			{{ include ('smartfood/template/common/svg/order_header_icon.twig') }}
+			<h5 class="ml-3">Ваш заказ</h5>
+		</div>
+		<div class="order-list-body mb-3"></div>
+		<div class="order-list-footer">
+			
+			<div class="order-list-optional px-1">
+				
+				<div class="order-list-cutleryCheck-wrapper">
+					<p class="order-list-optional-title">Столовые приборы</p>
+					<div class="d-flex">
+						<span class="order-optional-price order-list-optional-price" data-id="1747"></span>
+						<span class="ruble ml-1">&#8399;</span>
+					</div>
+				</div>
+				
+				<div class="order-list-saltPepperCheck-wrapper">
+					<p class="order-list-optional-title">Соль и перец</p>
+					<p class="order-optional-price font-weight-bold" data-id="1748">Бесплатно</p>
+				</div>
+			</div>
+			
+			<div class="delivery-price px-1 pt-3">
+				<p>Доставка</p>
+				<p class="font-weight-bold">Бесплатно</p>
+			</div>
+			
+			<div class="order-list-discount-sum px-1">
+				<p>Скидка</p>
+				<div class="d-flex">
+					<span class="order-promocode-discount-sum"></span>
+					<span class="ruble ml-1">&#8399;</span>
+				</div>
+			</div>
+
+			<div class="order-list-bonus-wrapper d-none px-1">
+				<p>Бонусы</p>
+				<span class="order-list-bonus-sum"></span>
+			</div>
+			
+			<div class="result-price px-1 pb-2">
+				<h5>Итого</h5>
+				<div class="d-flex">
+					<h5 class="font-weight-bold order-list-price"></h5>
+					<span class="ruble mt-n1 ml-1">&#8399;</span>
+					<div class="order-price-crossout-wrapper ml-1">
+						<span class="order-price-crossout"></span>
+						<span class="ruble-crossout">&#8399;</span>
+						<span class="price-crossout-line"></span>
+					</div>
+				</div>
+			</div>
+		
+		</div>
+	</div>
+</div>			
+
+{#<div class="order-list-wrapper col-lg-5 col-xl-4 bg-light rounded">
+	<div class="order-list">
+		<div class="order-list-header py-3">
+			{{ include ('smartfood/template/common/svg/order_header_icon.twig') }}
+			<h5 class="ml-3">Ваш заказ</h5>
+		</div>
+		<div class="order-list-body mb-3"></div>
+		<div class="order-list-footer">
+			
+			{% for total in totals %}
+				{% if total.code == 'shipping' %}
+					<div class="delivery-price px-1 pt-2" data-code="{{ total.code }}">
+						<p>{{ total.title }}</p>
+						<p class="font-weight-bold">{{ total.text }}</p>
+					</div>
+				{% endif %}
+				
+				{% if total.code == 'coupon' %}
+					<div class="order-list-discount-sum px-1" data-code="{{ total.code }}">
+						<p>{{ total.title }}</p>
+						<div class="d-flex">
+							<span class="order-promocode-discount-sum">{{ total.text }}</span>
+							<span class="ruble">&#8399;</span>
+						</div>
+					</div>
+				{% endif %}
+				
+				{% if total.code == 'subtotal' %}{% set st = total.text %}{% endif %}
+				{% if total.code == 'total' %}
+					<div class="result-price px-1 pb-2" data-code="{{ total.code }}">
+						<h5>{{ total.title }}</h5>
+						<div class="d-flex">
+							<h5 class="font-weight-bold order-list-price">{{ total.text }}</h5>
+							<span class="ruble mt-n1">&#8399;</span>
+							<div class="order-price-crossout-wrapper ml-1">
+								<span class="order-price-crossout">{{ st }}</span>
+								<span class="ruble-crossout ml-n1">&#8399;</span>
+								<span class="price-crossout-line"></span>
+							</div>
+						</div>
+					</div>
+				{% endif %}
+	     {% endfor %}
+		
+		</div>
+	</div>
+</div>#}

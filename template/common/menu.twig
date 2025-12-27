@@ -1,0 +1,55 @@
+{% if (prime and positions) or categories %}
+  <div class="category-nav">
+    <div class="nav-wrapper">
+      <div class="nav-hidden">
+        <ul class="nav c-nav flex-nowrap nav-fill">
+          
+          {% if prime and positions %}
+            
+            {% for position in positions %}
+              <li class="nav-item nav-link pointer font-weight-bold category-anchor d-flex d-nowrap pl-0" data-link="#{{ position.url }}">
+                {{ include ('smartfood/template/common/svg/zavtrak_icon.twig') }}
+                <span class="text-nowrap">{{ position.name }}</span>
+              </li>
+            {% endfor %}
+
+          {% elseif categories  %}
+            
+            {#{% if wish > 0 %}
+              <li class="nav-item nav-link pointer font-weight-bold category-anchor d-flex d-nowrap pl-0" data-link="#favorites">
+                {{ include ('smartfood/template/common/svg/zavtrak_icon.twig') }}
+                <span class="text-nowrap">Избранное</span>
+              </li>
+            {% endif %}#} 
+
+            {% if order_products > 0 %}
+              <li class="nav-item nav-link pointer category-anchor d-nowrap" data-link="#order_products">
+                {{ include ('smartfood/template/common/svg/nabory_icon.twig') }}
+                <span>Вы покупали</span>
+              </li>
+            {% endif %} 
+            
+            {% for category in categories %}
+              <li class="nav-item nav-link pointer category-anchor d-nowrap" data-link="#{{ category.url }}">
+                {{ include(["smartfood/template/common/svg/" ~ category.url ~ "_icon.twig", "smartfood/template/common/svg/nabory_icon.twig"]) }}
+                <span>{{ category.name }}</span>
+              </li>
+            {% endfor %}
+          
+          {% endif %}
+        
+        </ul>
+      </div>
+      <div class="slider-prev bg-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+        </svg>
+      </div>
+      <div class="slider-next bg-white shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+{% endif %}

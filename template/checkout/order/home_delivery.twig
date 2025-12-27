@@ -1,0 +1,46 @@
+<div class="order-delivery-wrapper">
+  <div class="order-delivery">
+    <div class="order-home-address mb-2">
+      <div class="order-address">
+        <label class="wrapper-label disabled-wrapper" for="orderAddress">
+          <i class="bi bi-house-fill py-2 px-3 form-el-icon dark-green"></i>
+          <input type="text" 
+            id="orderAddress" 
+            class="order-address-input f-control w-100 border-0 pl-3" 
+            value="{{ delivery_address }}" 
+            placeholder="АДРЕС" 
+            readonly>
+        </label>
+      </div>
+      <div class="order-address-optional">
+        <input type="number" 
+          class="order-address-optional-input form-control my-2 text-center shadow-sm" 
+          id="orderEntrance" 
+          placeholder="ПОДЪЕЗД">
+        <input type="text" 
+          class="order-address-optional-input form-control my-2 text-center shadow-sm" 
+          id="orderIntercom" 
+          placeholder="ДОМОФОН">
+        <input type="number" 
+          class="order-address-optional-input form-control my-2 text-center shadow-sm" 
+          id="orderFloor" 
+          placeholder="ЭТАЖ">
+      </div>
+    </div>
+    <div class="order-home-date mb-4">
+      <label class="wrapper-label disabled-wrapper" for="orderDate">
+        <i class="bi bi-calendar-check-fill py-2 px-3 form-el-icon dark-green"></i>
+        <input type="text" 
+          id="orderDate" 
+          class="order-date-input f-control w-100 border-0 pl-3" 
+          value="{{ delivery_date }}" 
+          placeholder="ДАТА" 
+          readonly>
+      </label>
+    </div>
+    <div class="order-comments">
+      <label for="orderComment">Коментарий</label>
+      <textarea class="form-control shadow-sm" id="orderComment" rows="5"></textarea>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+<div class="modal fade" id="targetModal" tabindex="-1" role="dialog" aria-labelledby="targetModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header border-0 pb-4">
+        <h5 class="modal-title" id="targetModalLabel">{{ include ('smartfood/template/common/svg/target_icon.twig') }}ЦЕЛИ</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"><i class="bi bi-x-circle"></i></span>
+        </button>
+      </div>
+      <div class="modal-body pt-0">
+        <form class="tmForm" data-auth="true" 
+        {% if account_custom_field %}
+          {% for custom_field in custom_fields %}
+            data-{{ custom_field.label }}="{{ account_custom_field[custom_field.custom_field_id] }}"
+          {% endfor %}
+        {% endif %}>
+        
+        {% for custom_field in custom_fields %}
+          {% if custom_field.label == 'Gender' %}
+            <h5 class="fs-17 mb-0">Выбери свой пол</h5>
+            <div class="btn-group btn-block btn-group-toggle my-2" data-toggle="buttons">
+            {% for custom_field_value in custom_field.custom_field_value %}
+              <label class="btn btn-light py-3 border">
+                <i class="bi bi-gender-{{ custom_field_value.custom_field_value_id }}"></i>
+                <input class="tmGenderRadio" 
+                  type="radio" 
+                  name="custom_field[{{ custom_field.custom_field_id }}]" 
+                  id="targetRadio{{ custom_field_value.label }}" 
+                  autocomplete="off" 
+                  value="{{ custom_field_value.custom_field_value_id }}" 
+                  data-id="{{ custom_field.custom_field_id }}"> 
+                {{ custom_field_value.name }}
+              </label>
+            {% endfor %}
+            </div>
+          {% endif %}
+        {% endfor %}
+          
+          <h5 class="fs-17 mb-0 mt-2">Выбери свою цель</h5>
+          <div class="btn-group btn-group-toggle my-2" data-toggle="buttons">
+            <div class="row row-cols-1 row-cols-sm-3 mx-0">
+            
+            {% for target in targets %}
+              <div class="col p-0 text-center">
+                <label class="btn p-0 h-100 w-100 shadow">
+                  <input class="tmTargetRadio d-none" 
+                    type="radio" 
+                    name="target_id" 
+                    id="target_{{ target.target_id }}" 
+                    autocomplete="off" 
+                    value="{{ target.target_id }}">
+                  <div class="card text-white h-100 {{ target.target_id == 1 ? 'bg-warning' : target.target_id == 2 ? 'bg-info' : 'bg-dark-pink' }}">
+                    <div class="card-header {% if target.target_id == 2 %}px-2{% else %}px-3{% endif %}">{{ target.name }}</div>
+                    <div class="card-body">
+                      <p class="card-text">{{ target.description }}</p>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            {% endfor %}
+            
+            </div>
+          </div>
+
+          <div class="row row-col-2">
+            
+            {% for custom_field in custom_fields %}
+              {% if custom_field.type == 'select' and custom_field.label != 'Gender' %}
+                <div class="col my-1">
+                  <label class="mr-sm-2" for="tm{{ custom_field.label }}Select">
+                    <h5 class="fs-17 mb-0">{{ custom_field.name }}</h5>
+                  </label>
+                  <select name="custom_field[{{ custom_field.custom_field_id }}]" 
+                    data-id="{{ custom_field.custom_field_id }}" 
+                    class="custom-select mr-sm-2" 
+                    autocomplete="off" 
+                    id="tm{{ custom_field.label }}Select">
+                      <option value="">{{ custom_field.name }}</option>
+                      {% for custom_field_value in custom_field.custom_field_value %}
+                        <option value="{{ custom_field_value.custom_field_value_id }}">{{ custom_field_value.name }}</option>
+                      {% endfor %}
+                  </select>
+                </div>
+              {% endif %}
+            {% endfor %}
+          
+          </div>
+          
+          <button type="button" 
+            id="tmBtn" 
+            class="btn bg-dark-green text-white btn-block my-3 py-3 border">
+            Оставить заявку на расчет
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
